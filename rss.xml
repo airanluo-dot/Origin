@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel><title>Origin 软件更新</title>
+<link>https://airanluo-dot.github.io/Origin/updates/</link>
+<atom:link href="https://airanluo-dot.github.io/Origin/rss.xml" rel="self" type="application/rss+xml"/>
+<language>zh-CN</language>
+<description>Aren Vox 的公开应用发行与更新简报</description>
+<item><guid isPermaLink="false">origin-release-498331628</guid><title>ReviewPlan v1.0 · 稳定版</title><link>https://github.com/airanluo-dot/ReviewPlan/releases/tag/v1.0</link><pubDate>Sat, 26 Dec 2026 12:15:09 GMT</pubDate><description>在世界树和超级时间线间切换，按目录或日期找回学习资料。</description></item>
+<item><guid isPermaLink="false">origin-release-489511827</guid><title>DropSpace v1.4.0-beta.8 · 预览版</title><link>https://github.com/airanluo-dot/DropSpace/releases/tag/v1.4.0-beta.8</link><pubDate>Sat, 19 Dec 2026 22:39:52 GMT</pubDate><description>改善 Apple Music 歌曲开头的歌词同步。</description></item>
+<item><guid isPermaLink="false">origin-release-479678281</guid><title>DropSpace macos-v0.1.0-beta.2 · 预览版</title><link>https://github.com/airanluo-dot/DropSpace/releases/tag/macos-v0.1.0-beta.2</link><pubDate>Sat, 12 Dec 2026 17:31:16 GMT</pubDate><description>新增快速检索，支持在摄像头两侧并排或分层显示。</description></item>
+<item><guid isPermaLink="false">origin-release-473690359</guid><title>DropSpace v1.3.0 · 稳定版</title><link>https://github.com/airanluo-dot/DropSpace/releases/tag/v1.3.0</link><pubDate>Tue, 08 Dec 2026 12:18:55 GMT</pubDate><description>灵动岛可停靠在 Windows 11 任务栏边缘，也可竖向悬浮。</description></item>
+<item><guid isPermaLink="false">origin-release-464881403</guid><title>NovaClip v1.0.1 · 稳定版</title><link>https://github.com/airanluo-dot/NovaClip/releases/tag/v1.0.1</link><pubDate>Tue, 01 Dec 2026 14:17:36 GMT</pubDate><description>保留最新媒体地址，修复续传时的地址错误。 已发布 · 有已知下载限制。</description></item>
+<item><guid isPermaLink="false">origin-release-449659429</guid><title>Bonfire v0.1.0-beta.3 · 预览版</title><link>https://github.com/airanluo-dot/Bonfire/releases/tag/v0.1.0-beta.3</link><pubDate>Wed, 18 Nov 2026 07:41:25 GMT</pubDate><description>新增七款游戏，现支持八款游戏的存档互传。</description></item>
+<item><guid isPermaLink="false">origin-release-405523403</guid><title>NovaClip v1.0.0-beta.9 · 历史预览版</title><link>https://github.com/airanluo-dot/NovaClip/releases/tag/v1.0.0-beta.9</link><pubDate>Wed, 07 Oct 2026 08:04:15 GMT</pubDate><description>历史预览版，调整了内置浏览器的媒体识别与导航隔离。</description></item>
+</channel></rss>

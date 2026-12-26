@@ -1,0 +1,1 @@
+function e(e){if(!navigator.connection?.saveData){for(let t of e.querySelectorAll(`[data-full-sizes]`))t.sizes=t.dataset.fullSizes,delete t.dataset.fullSizes;for(let t of e.querySelectorAll(`img[loading="lazy"]`))t.loading=`eager`}}export{e as t};
