@@ -1,0 +1,27 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: tuesday
+      time: '04:17'
+      timezone: Asia/Shanghai
+    open-pull-requests-limit: 6
+    versioning-strategy: increase
+    cooldown:
+      default-days: 4
+      semver-major-days: 28
+      semver-minor-days: 10
+      semver-patch-days: 4
+    commit-message:
+      prefix: deps
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+      time: '04:37'
+      timezone: Asia/Shanghai
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: ci
