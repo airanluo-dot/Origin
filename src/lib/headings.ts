@@ -1,9 +1,9 @@
-import MarkdownIt from 'markdown-it'
+import { markdownSource } from './markdown-source.ts'
 import GithubSlugger from 'github-slugger'
 import { parseFragment } from 'parse5'
 import { openURL } from './paths.ts'
 
-const md = new MarkdownIt({ html: true, linkify: false, typographer: false })
+const md = markdownSource()
 type Token = ReturnType<typeof md.parse>[number]
 
 export interface Heading {

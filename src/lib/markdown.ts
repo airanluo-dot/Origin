@@ -1,11 +1,11 @@
-import MarkdownIt from 'markdown-it'
+import { markdownSource } from './markdown-source.ts'
 import sanitize from 'sanitize-html'
 import { slug } from 'github-slugger'
 import { headings } from './headings.ts'
 import type { Document, Project, Release } from './model.ts'
 import { docUrl, openURL, projectUrl } from './paths.ts'
 
-const md = new MarkdownIt({ html: true, linkify: false, typographer: false })
+const md = markdownSource()
 md.renderer.rules.heading_open = (tokens, i, _options, env) => {
   const tag = tokens[i].tag
   const context = env as { heads: ReturnType<typeof headings>; next: number }
@@ -130,6 +130,8 @@ export function renderMarkdown(project: Project, record: Document | Release) {
       a: ['href', 'title', 'rel'],
       img: ['src', 'alt', 'loading', 'decoding', 'referrerpolicy'],
       code: ['class'],
+      blockquote: ['class'],
+      li: ['class'],
       ol: ['start'],
       h2: ['id'],
       h3: ['id'],
@@ -137,7 +139,11 @@ export function renderMarkdown(project: Project, record: Document | Release) {
       h5: ['id'],
       h6: ['id'],
     },
-    allowedClasses: { code: [/^language-[a-z0-9_+-]{1,30}$/i] },
+    allowedClasses: {
+      blockquote: [/^notice-(?:note|tip|important|warning|caution)$/],
+      li: ['task-open', 'task-done'],
+      code: [/^language-[a-z0-9_+-]{1,30}$/i],
+    },
     allowedSchemes: ['https', 'http'],
     allowProtocolRelative: false,
     transformTags: {

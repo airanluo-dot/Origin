@@ -272,3 +272,24 @@ test('legacy production stays intact and no-op runs skip staging until real Page
   assert.equal(deliveryPlan(next, next, 'workflow', next).publish, false)
   assert.throws(() => deliveryPlan(next, undefined, 'unconfirmed'))
 })
+
+test('GitHub callouts and non-interactive checklist labels match indexed text but preserve code examples', async () => {
+  const { extractMarkdown } = await import('../src/lib/headings.ts')
+  const p = (await fixture()).snapshot.projects[0]
+  const r = p.readme!
+  r.markdown =
+    '> [!WARNING]\n> 需要备份 **资料**\n\n- [x] 启动验证\n- [ ] 文档校对\n\n~~~md\n> [!TIP]\n- [ ] sample\n~~~'
+  const rendered = renderMarkdown(p, r)
+  const text = extractMarkdown(r.markdown)
+    .sections.map((s) => s.body)
+    .join(' ')
+  assert.ok(rendered.includes('<blockquote class="notice-warning">'))
+  assert.ok(rendered.includes('<strong>警告</strong>') && rendered.includes('<strong>资料</strong>'))
+  assert.ok(!rendered.includes('[!WARNING]') && !rendered.includes('<input'))
+  assert.match(rendered, /已勾选<\/strong> 启动验证/)
+  assert.match(rendered, /未勾选<\/strong> 文档校对/)
+  assert.ok(
+    text.includes('警告 需要备份') && text.includes('未勾选 文档校对') && text.includes('已勾选 启动验证'),
+  )
+  assert.ok(rendered.includes('[!TIP]') && rendered.includes('[ ] sample'))
+})

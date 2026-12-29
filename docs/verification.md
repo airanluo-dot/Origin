@@ -57,3 +57,11 @@ npx --yes lighthouse@13.9.1 http://127.0.0.1:4341/Origin/ --preset=desktop --chr
 ```
 
 可用 `npx playwright install chromium webkit firefox` 和 `npx playwright test` 运行三种引擎。Linux 主机可能还需要 Playwright 的系统依赖。
+
+## GitHub 候选的追加复测
+
+[推送触发](https://github.com/airanluo-dot/Origin/actions/runs/52581386938) 与 [手动兜底触发](https://github.com/airanluo-dot/Origin/actions/runs/52583597656) 均完成了七库采集、构建、浏览器验收和官方 Pages 产物上传。因原站仍由部署分支提供服务，两次均明确跳过上线任务。对比两份归档，变化来自 LifeOS 新增的两个临时文件和 ReviewPlan 的最新构建记录，正式版没有改变。第二次重新解析 README 的数量为 0。
+
+下载构建归档后，按 GitHub API 提供的 SHA-256 校验压缩文件。解包并计入官方上传时省略的空 .nojekyll 标志后，逐文件摘要与工作流构建摘要一致。复查 224 个 GitHub 文档、目录和图片地址，218 个直接返回 200，6 个经同仓库目录跳转后返回 200。
+
+调整响应式图片尺寸和轮播触控区域后，使用 [GitHub 托管运行器生成的版本](https://github.com/airanluo-dot/Origin/actions/runs/52581386938) 在本地再次各测试三轮。移动端和桌面端的性能中位数分别为 99 和 100，移动端加载约 215 KiB。见 [候选复测记录](evidence/github-candidate-performance.json)。该次三引擎总共 30 项检查全部通过。

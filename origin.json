@@ -6,6 +6,7 @@
   "platforms": ["Web"],
   "categories": ["开发工具", "文档与发布"],
   "logo": "https://airanluo-dot.github.io/Origin/brand/origin-180.png",
+  "cover": "https://airanluo-dot.github.io/Origin/og/origin.jpg",
   "features": [
     {
       "title": "跟随公开仓库更新",

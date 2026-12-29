@@ -1,0 +1,751 @@
+{
+  "schema": 1,
+  "source": "b18b139a84851cf5c61178b5ccf4fb2800253089",
+  "kind": "official GitHub Actions artifact, served by Origin local HTTP preview with gzip",
+  "runs": [
+    {
+      "type": "mobile",
+      "run": 1,
+      "lighthouse": "13.9.1",
+      "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "at": "2026-12-29T18:11:34.328Z",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 1164.46345,
+        "largest-contentful-paint": 1299.9269,
+        "total-blocking-time": 97.5,
+        "speed-index": 1167.7335374914783,
+        "cumulative-layout-shift": 0,
+        "total-byte-weight": 219770
+      },
+      "requests": [
+        {
+          "path": "/Origin/",
+          "transferBytes": 9319,
+          "type": "Document"
+        },
+        {
+          "path": "/Origin/_astro/Site.CCLrWit4.css",
+          "transferBytes": 3929,
+          "type": "Stylesheet"
+        },
+        {
+          "path": "/Origin/_astro/index.CfdCTkDZ.css",
+          "transferBytes": 2201,
+          "type": "Stylesheet"
+        },
+        {
+          "path": "/Origin/_astro/Catalog.EehgmMkq.css",
+          "transferBytes": 876,
+          "type": "Stylesheet"
+        },
+        {
+          "path": "/Origin/_astro/Cover.BCSYXW4U.css",
+          "transferBytes": 660,
+          "type": "Stylesheet"
+        },
+        {
+          "path": "/Origin/_astro/Logo.yz0WiTmZ.css",
+          "transferBytes": 586,
+          "type": "Stylesheet"
+        },
+        {
+          "path": "/Origin/brand/origin-64.png",
+          "transferBytes": 9055,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/art/dropspace-768.avif",
+          "transferBytes": 16156,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/dropspace-256.webp",
+          "transferBytes": 31241,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/_astro/inter-latin-wght-normal.CYcOjjCb.woff2",
+          "transferBytes": 49317,
+          "type": "Font"
+        },
+        {
+          "path": "/Origin/art/hoyopro-768.avif",
+          "transferBytes": 21281,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/hoyopro.svg",
+          "transferBytes": 8776,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/art/bonfire-768.avif",
+          "transferBytes": 20568,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/bonfire.svg",
+          "transferBytes": 3809,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/art/reviewplan-768.avif",
+          "transferBytes": 14281,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/reviewplan.svg",
+          "transferBytes": 1105,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/lifeos.svg",
+          "transferBytes": 1569,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/dropspace-96.webp",
+          "transferBytes": 8040,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/novaclip-96.webp",
+          "transferBytes": 14097,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/origin-32.png",
+          "transferBytes": 2904,
+          "type": "Other"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "type": "mobile",
+      "run": 2,
+      "lighthouse": "13.9.1",
+      "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "at": "2026-12-29T18:11:45.071Z",
+      "scores": {
+        "performance": 92,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 909.9563,
+        "largest-contentful-paint": 1284.9562999999998,
+        "total-blocking-time": 344.02185,
+        "speed-index": 1142.8951555114952,
+        "cumulative-layout-shift": 0,
+        "total-byte-weight": 219770
+      },
+      "requests": [
+        {
+          "path": "/Origin/",
+          "transferBytes": 9319,
+          "type": "Document"
+        },
+        {
+          "path": "/Origin/_astro/Site.CCLrWit4.css",
+          "transferBytes": 3929,
+          "type": "Stylesheet"
+        },
+        {
+          "path": "/Origin/_astro/index.CfdCTkDZ.css",
+          "transferBytes": 2201,
+          "type": "Stylesheet"
+        },
+        {
+          "path": "/Origin/_astro/Catalog.EehgmMkq.css",
+          "transferBytes": 876,
+          "type": "Stylesheet"
+        },
+        {
+          "path": "/Origin/_astro/Cover.BCSYXW4U.css",
+          "transferBytes": 660,
+          "type": "Stylesheet"
+        },
+        {
+          "path": "/Origin/_astro/Logo.yz0WiTmZ.css",
+          "transferBytes": 586,
+          "type": "Stylesheet"
+        },
+        {
+          "path": "/Origin/brand/origin-64.png",
+          "transferBytes": 9055,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/art/dropspace-768.avif",
+          "transferBytes": 16156,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/dropspace-256.webp",
+          "transferBytes": 31241,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/_astro/inter-latin-wght-normal.CYcOjjCb.woff2",
+          "transferBytes": 49317,
+          "type": "Font"
+        },
+        {
+          "path": "/Origin/art/hoyopro-768.avif",
+          "transferBytes": 21281,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/hoyopro.svg",
+          "transferBytes": 8776,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/art/bonfire-768.avif",
+          "transferBytes": 20568,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/bonfire.svg",
+          "transferBytes": 3809,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/art/reviewplan-768.avif",
+          "transferBytes": 14281,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/reviewplan.svg",
+          "transferBytes": 1105,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/lifeos.svg",
+          "transferBytes": 1569,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/dropspace-96.webp",
+          "transferBytes": 8040,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/novaclip-96.webp",
+          "transferBytes": 14097,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/origin-32.png",
+          "transferBytes": 2904,
+          "type": "Other"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "type": "mobile",
+      "run": 3,
+      "lighthouse": "13.9.1",
+      "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "at": "2026-12-29T18:11:56.684Z",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 908.6655000000001,
+        "largest-contentful-paint": 1360.831875,
+        "total-blocking-time": 0,
+        "speed-index": 908.6655000000001,
+        "cumulative-layout-shift": 0,
+        "total-byte-weight": 219770
+      },
+      "requests": [
+        {
+          "path": "/Origin/",
+          "transferBytes": 9319,
+          "type": "Document"
+        },
+        {
+          "path": "/Origin/_astro/Site.CCLrWit4.css",
+          "transferBytes": 3929,
+          "type": "Stylesheet"
+        },
+        {
+          "path": "/Origin/_astro/index.CfdCTkDZ.css",
+          "transferBytes": 2201,
+          "type": "Stylesheet"
+        },
+        {
+          "path": "/Origin/_astro/Catalog.EehgmMkq.css",
+          "transferBytes": 876,
+          "type": "Stylesheet"
+        },
+        {
+          "path": "/Origin/_astro/Cover.BCSYXW4U.css",
+          "transferBytes": 660,
+          "type": "Stylesheet"
+        },
+        {
+          "path": "/Origin/_astro/Logo.yz0WiTmZ.css",
+          "transferBytes": 586,
+          "type": "Stylesheet"
+        },
+        {
+          "path": "/Origin/brand/origin-64.png",
+          "transferBytes": 9055,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/art/dropspace-768.avif",
+          "transferBytes": 16156,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/dropspace-256.webp",
+          "transferBytes": 31241,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/_astro/inter-latin-wght-normal.CYcOjjCb.woff2",
+          "transferBytes": 49317,
+          "type": "Font"
+        },
+        {
+          "path": "/Origin/art/hoyopro-768.avif",
+          "transferBytes": 21281,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/hoyopro.svg",
+          "transferBytes": 8776,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/art/bonfire-768.avif",
+          "transferBytes": 20568,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/bonfire.svg",
+          "transferBytes": 3809,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/art/reviewplan-768.avif",
+          "transferBytes": 14281,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/reviewplan.svg",
+          "transferBytes": 1105,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/lifeos.svg",
+          "transferBytes": 1569,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/dropspace-96.webp",
+          "transferBytes": 8040,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/novaclip-96.webp",
+          "transferBytes": 14097,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/origin-32.png",
+          "transferBytes": 2904,
+          "type": "Other"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "type": "desktop",
+      "run": 1,
+      "lighthouse": "13.9.1",
+      "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "at": "2026-12-29T18:12:07.688Z",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 249.23669999999998,
+        "largest-contentful-paint": 409.2367,
+        "total-blocking-time": 0,
+        "speed-index": 371.5536619416946,
+        "cumulative-layout-shift": 0.00007611332117425534,
+        "total-byte-weight": 244877
+      },
+      "requests": [
+        {
+          "path": "/Origin/",
+          "transferBytes": 9319,
+          "type": "Document"
+        },
+        {
+          "path": "/Origin/_astro/Site.CCLrWit4.css",
+          "transferBytes": 3929,
+          "type": "Stylesheet"
+        },
+        {
+          "path": "/Origin/_astro/index.CfdCTkDZ.css",
+          "transferBytes": 2201,
+          "type": "Stylesheet"
+        },
+        {
+          "path": "/Origin/_astro/Catalog.EehgmMkq.css",
+          "transferBytes": 876,
+          "type": "Stylesheet"
+        },
+        {
+          "path": "/Origin/_astro/Cover.BCSYXW4U.css",
+          "transferBytes": 660,
+          "type": "Stylesheet"
+        },
+        {
+          "path": "/Origin/_astro/Logo.yz0WiTmZ.css",
+          "transferBytes": 586,
+          "type": "Stylesheet"
+        },
+        {
+          "path": "/Origin/brand/origin-64.png",
+          "transferBytes": 9055,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/art/dropspace-1600.avif",
+          "transferBytes": 41263,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/dropspace-256.webp",
+          "transferBytes": 31241,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/_astro/inter-latin-wght-normal.CYcOjjCb.woff2",
+          "transferBytes": 49317,
+          "type": "Font"
+        },
+        {
+          "path": "/Origin/brand/hoyopro.svg",
+          "transferBytes": 8776,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/bonfire.svg",
+          "transferBytes": 3809,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/reviewplan.svg",
+          "transferBytes": 1105,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/lifeos.svg",
+          "transferBytes": 1569,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/art/hoyopro-768.avif",
+          "transferBytes": 21281,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/art/bonfire-768.avif",
+          "transferBytes": 20568,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/art/reviewplan-768.avif",
+          "transferBytes": 14281,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/dropspace-96.webp",
+          "transferBytes": 8040,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/novaclip-96.webp",
+          "transferBytes": 14097,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/origin-32.png",
+          "transferBytes": 2904,
+          "type": "Other"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "type": "desktop",
+      "run": 2,
+      "lighthouse": "13.9.1",
+      "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "at": "2026-12-29T18:12:19.485Z",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 255.34485,
+        "largest-contentful-paint": 430.862125,
+        "total-blocking-time": 0,
+        "speed-index": 328.57712024990417,
+        "cumulative-layout-shift": 0.00007611332117425534,
+        "total-byte-weight": 244877
+      },
+      "requests": [
+        {
+          "path": "/Origin/",
+          "transferBytes": 9319,
+          "type": "Document"
+        },
+        {
+          "path": "/Origin/_astro/Site.CCLrWit4.css",
+          "transferBytes": 3929,
+          "type": "Stylesheet"
+        },
+        {
+          "path": "/Origin/_astro/index.CfdCTkDZ.css",
+          "transferBytes": 2201,
+          "type": "Stylesheet"
+        },
+        {
+          "path": "/Origin/_astro/Catalog.EehgmMkq.css",
+          "transferBytes": 876,
+          "type": "Stylesheet"
+        },
+        {
+          "path": "/Origin/_astro/Cover.BCSYXW4U.css",
+          "transferBytes": 660,
+          "type": "Stylesheet"
+        },
+        {
+          "path": "/Origin/_astro/Logo.yz0WiTmZ.css",
+          "transferBytes": 586,
+          "type": "Stylesheet"
+        },
+        {
+          "path": "/Origin/brand/origin-64.png",
+          "transferBytes": 9055,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/art/dropspace-1600.avif",
+          "transferBytes": 41263,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/dropspace-256.webp",
+          "transferBytes": 31241,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/_astro/inter-latin-wght-normal.CYcOjjCb.woff2",
+          "transferBytes": 49317,
+          "type": "Font"
+        },
+        {
+          "path": "/Origin/brand/hoyopro.svg",
+          "transferBytes": 8776,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/bonfire.svg",
+          "transferBytes": 3809,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/reviewplan.svg",
+          "transferBytes": 1105,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/lifeos.svg",
+          "transferBytes": 1569,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/art/hoyopro-768.avif",
+          "transferBytes": 21281,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/art/bonfire-768.avif",
+          "transferBytes": 20568,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/art/reviewplan-768.avif",
+          "transferBytes": 14281,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/dropspace-96.webp",
+          "transferBytes": 8040,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/novaclip-96.webp",
+          "transferBytes": 14097,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/origin-32.png",
+          "transferBytes": 2904,
+          "type": "Other"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "type": "desktop",
+      "run": 3,
+      "lighthouse": "13.9.1",
+      "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "at": "2026-12-29T18:12:30.426Z",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 253.34270000000004,
+        "largest-contentful-paint": 412.6854,
+        "total-blocking-time": 0,
+        "speed-index": 348.07116979755256,
+        "cumulative-layout-shift": 0.00007611332117425534,
+        "total-byte-weight": 244877
+      },
+      "requests": [
+        {
+          "path": "/Origin/",
+          "transferBytes": 9319,
+          "type": "Document"
+        },
+        {
+          "path": "/Origin/_astro/Site.CCLrWit4.css",
+          "transferBytes": 3929,
+          "type": "Stylesheet"
+        },
+        {
+          "path": "/Origin/_astro/index.CfdCTkDZ.css",
+          "transferBytes": 2201,
+          "type": "Stylesheet"
+        },
+        {
+          "path": "/Origin/_astro/Catalog.EehgmMkq.css",
+          "transferBytes": 876,
+          "type": "Stylesheet"
+        },
+        {
+          "path": "/Origin/_astro/Cover.BCSYXW4U.css",
+          "transferBytes": 660,
+          "type": "Stylesheet"
+        },
+        {
+          "path": "/Origin/_astro/Logo.yz0WiTmZ.css",
+          "transferBytes": 586,
+          "type": "Stylesheet"
+        },
+        {
+          "path": "/Origin/brand/origin-64.png",
+          "transferBytes": 9055,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/art/dropspace-1600.avif",
+          "transferBytes": 41263,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/dropspace-256.webp",
+          "transferBytes": 31241,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/_astro/inter-latin-wght-normal.CYcOjjCb.woff2",
+          "transferBytes": 49317,
+          "type": "Font"
+        },
+        {
+          "path": "/Origin/brand/hoyopro.svg",
+          "transferBytes": 8776,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/bonfire.svg",
+          "transferBytes": 3809,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/reviewplan.svg",
+          "transferBytes": 1105,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/lifeos.svg",
+          "transferBytes": 1569,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/art/hoyopro-768.avif",
+          "transferBytes": 21281,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/art/bonfire-768.avif",
+          "transferBytes": 20568,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/art/reviewplan-768.avif",
+          "transferBytes": 14281,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/dropspace-96.webp",
+          "transferBytes": 8040,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/novaclip-96.webp",
+          "transferBytes": 14097,
+          "type": "Image"
+        },
+        {
+          "path": "/Origin/brand/origin-32.png",
+          "transferBytes": 2904,
+          "type": "Other"
+        }
+      ],
+      "warnings": []
+    }
+  ]
+}

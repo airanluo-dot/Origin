@@ -8,7 +8,7 @@ import type { Project } from '../src/lib/model.ts'
 import type { SearchIndex, SearchRecord } from '../src/lib/search.ts'
 
 const digest = (text: string) => createHash('sha256').update(text).digest('hex')
-const parserVersion = 'origin-markdown-3'
+const parserVersion = 'origin-markdown-4'
 type Extraction = ReturnType<typeof extractMarkdown>
 
 /**
