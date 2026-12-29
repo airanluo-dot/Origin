@@ -96,7 +96,7 @@ async function start() {
     api('/actions/workflows/publish.yml/runs?branch=main&head_sha=' + revision + '&per_page=5')
       .workflow_runs[0]
   let runInfo = latest()
-  if (!runInfo || runInfo.status === 'completed') {
+  if (pages.build_type !== 'workflow' || !runInfo || runInfo.status === 'completed') {
     const previous = runInfo?.id
     api('/actions/workflows/publish.yml/dispatches', '-X', 'POST', '-f', 'ref=main')
     for (let i = 0; i < 30 && (!runInfo || runInfo.id === previous); i++) {

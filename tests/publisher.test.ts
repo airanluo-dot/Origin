@@ -250,3 +250,25 @@ test('only confirmed missing same-project assets are removed; third-party image 
   assert.ok(!requests.includes(m.cover))
   assert.equal(requests.filter((u) => u === logo).length, 2)
 })
+
+test('legacy production stays intact and no-op runs skip staging until real Pages activation', async () => {
+  const { deliveryPlan } = await import('../scripts/plan.ts')
+  const state = await fixture()
+  const next = manifest(state.snapshot, rev, state.fingerprint)
+  assert.deepEqual(deliveryPlan(next, undefined, 'legacy'), {
+    build: true,
+    publish: false,
+    pending: true,
+    reason: 'unconfirmed',
+  })
+  assert.deepEqual(deliveryPlan(next, undefined, 'legacy', next), {
+    build: false,
+    publish: false,
+    pending: true,
+    reason: 'unchanged',
+  })
+  // Switching sources must not promote a cached candidate to a live receipt.
+  assert.equal(deliveryPlan(next, undefined, 'workflow', next).publish, true)
+  assert.equal(deliveryPlan(next, next, 'workflow', next).publish, false)
+  assert.throws(() => deliveryPlan(next, undefined, 'unconfirmed'))
+})

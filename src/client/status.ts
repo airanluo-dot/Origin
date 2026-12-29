@@ -60,6 +60,8 @@ async function refresh() {
   else if (info.status === 'success') put('failure', '最近一次运行未报告错误')
   if (info.status === 'failed')
     heading('failed', '上次运行未成功', '请查看工作流记录。当前页面保留最近成功上线的数据。')
+  else if (info.activationRequired)
+    heading('partial', '等待启用 Pages 自动发布', '原站仍由 gh-pages 分支提供。当前可查看已核验的候选版本。')
   else if (!schedule) heading('partial', '等待定时检查记录', '已找到工作流，近期未找到定时触发的运行。')
   else if (overdue(schedule.at))
     heading(

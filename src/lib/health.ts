@@ -36,6 +36,7 @@ export interface LiveCheck {
   latest: Evidence
   lastSuccess?: Evidence
   lastScheduled?: Evidence
+  activationRequired?: boolean
   failure?: Evidence & { label: string }
   status: 'partial' | 'running' | 'failed' | 'success' | 'unknown'
 }
@@ -89,6 +90,9 @@ export async function workflowEvidence(fetcher: Fetcher = fetch): Promise<LiveCh
     const partial = steps.some((s) => s.name === 'Partial collection' && s.conclusion === 'success')
     const complete = steps.some((s) => s.name === 'Complete collection' && s.conclusion === 'success')
     if (r.id === newest.id) {
+      result.activationRequired = steps.some(
+        (s) => s.name === 'Pages activation required' && s.conclusion === 'success',
+      )
       if (validDate(sync?.completed_at)) result.latest = evidence(r, sync.completed_at)
       if (result.status === 'failed') {
         const failed = jobs.find((j) => j.conclusion === 'failure' || j.conclusion === 'timed_out')

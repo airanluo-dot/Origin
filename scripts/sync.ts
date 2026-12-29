@@ -3,12 +3,17 @@ import { appendFile } from 'node:fs/promises'
 import { collect, assertSnapshot, fingerprint } from './collect/index.ts'
 import { enrichCached } from './enrich.ts'
 import { checkLinks } from './links.ts'
-import { aliasesFor, manifest, parseManifest, plan, readLive } from './plan.ts'
+import { aliasesFor, manifest, parseManifest, deliveryPlan, readLive } from './plan.ts'
 import { writeJson, jsonFile, sha256 } from './files.ts'
 import { SOURCE } from '../src/lib/paths.ts'
 import type { BuildState } from '../src/lib/data.ts'
 
 const ci = process.env.GITHUB_ACTIONS === 'true'
+const mode = ci ? (process.env.PAGES_MODE ?? '') : 'workflow'
+const pending = mode === 'legacy'
+const prepared = pending
+  ? parseManifest(await jsonFile('.origin/collect/verified-candidate.json'))
+  : undefined
 const live =
   ci || process.argv.includes('--live')
     ? await readLive()
@@ -26,7 +31,7 @@ function revision() {
 }
 const sourceSha = revision()
 const result = await collect({
-  aliases: aliasesFor(live),
+  aliases: aliasesFor(live ?? prepared),
   token: process.env.GITHUB_TOKEN,
   force: process.argv.includes('--refresh'),
 })
@@ -40,10 +45,11 @@ const { snapshot, parsed } = await enrichCached(
 const links = await checkLinks(snapshot)
 assertSnapshot(snapshot)
 const digest = fingerprint(snapshot)
-if (live?.fingerprint === digest) snapshot.updatedAt = live.updatedAt
+const prior = pending ? prepared : live
+if (prior?.fingerprint === digest) snapshot.updatedAt = prior.updatedAt
 else snapshot.updatedAt = result.report.checkedAt
 const next = manifest(snapshot, sourceSha, digest)
-const decision = plan(next, live)
+const decision = deliveryPlan(next, live, mode, prepared)
 const state: BuildState = {
   snapshot,
   report: result.report,
@@ -76,13 +82,24 @@ const lines = [
     '。',
   '采集 ' + result.report.status + '，指纹 ' + digest.slice(0, 12) + '，决策 ' + decision.reason + '。',
   '本轮重新解析 README ' + parsed + ' 份。',
+  ...(pending
+    ? ['初始迁移待启用。当前 Pages 从受保护的分支发布，已保持线上版本不变。详见 docs/operations.md。']
+    : []),
   ...result.report.warnings,
 ]
 console.log(lines.join('\n'))
 if (ci && process.env.GITHUB_OUTPUT)
   await appendFile(
     process.env.GITHUB_OUTPUT,
-    'publish=' + decision.publish + '\nfingerprint=' + digest + '\nstatus=' + result.report.status + '\n',
+    'build=' +
+      decision.build +
+      '\npublish=' +
+      decision.publish +
+      '\nfingerprint=' +
+      digest +
+      '\nstatus=' +
+      result.report.status +
+      '\n',
   )
 if (ci && process.env.GITHUB_STEP_SUMMARY)
   await appendFile(
@@ -93,7 +110,7 @@ if (ci && process.env.GITHUB_STEP_SUMMARY)
 // A checked archive or the next UTC cache epoch may update the cache without publishing a site.
 const today = result.report.checkedAt.slice(0, 10)
 const daily = (await jsonFile('.origin/cache-day.json')) !== today
-const save = decision.publish || daily || links.checked > 0 || !!result.report.hidden
+const save = decision.build || daily || links.checked > 0 || !!result.report.hidden
 if (save) await writeJson('.origin/cache-day.json', today)
 if (ci && process.env.GITHUB_OUTPUT) {
   const scope = snapshot.projects.map((p) => [p.id, p.name, p.archived])

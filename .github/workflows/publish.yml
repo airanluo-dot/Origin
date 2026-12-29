@@ -61,11 +61,22 @@ jobs:
           restore-keys: |
             origin-public-v2-
       - run: npm ci --ignore-scripts --no-fund --no-audit
+      - name: Read the configured Pages source
+        id: mode
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mode=$(gh api repos/airanluo-dot/Origin/pages --jq '.build_type')
+          case "$mode" in
+            workflow|legacy) echo "mode=$mode" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::Unknown Pages source"; exit 1 ;;
+          esac
       - id: sync
         name: Collect public projects
         env:
           GITHUB_TOKEN: ${{ github.token }}
           REFRESH: ${{ inputs.refresh }}
+          PAGES_MODE: ${{ steps.mode.outputs.mode }}
         run: |
           if [ "$REFRESH" = "true" ]; then
             npm run sync -- --refresh
@@ -78,26 +89,46 @@ jobs:
       - name: Partial collection
         if: steps.sync.outputs.status == 'partial'
         run: echo "::warning::Using marked public fallback data. See summary."
+      - name: Pages activation required
+        if: steps.mode.outputs.mode == 'legacy'
+        run: echo "::warning::Serving the original branch. Activate GitHub Actions in Pages to publish the candidate."
       - name: Skip unchanged publication
-        if: steps.sync.outputs.publish != 'true'
-        run: echo "The live content and source are unchanged."
+        if: steps.sync.outputs.build != 'true'
+        run: echo "No change to content or source."
       - name: Unit and contract tests
-        if: steps.sync.outputs.publish == 'true'
+        if: steps.sync.outputs.build == 'true'
         run: npm test && npm run check
       - name: Build and verify all pages and feeds
-        if: steps.sync.outputs.publish == 'true'
+        if: steps.sync.outputs.build == 'true'
         run: npm run build
       - name: Browser and accessibility checks
-        if: steps.sync.outputs.publish == 'true'
+        if: steps.sync.outputs.build == 'true'
         run: |
           npx playwright install --with-deps --only-shell chromium
           npm run e2e
       - name: Check current public scope
-        if: steps.sync.outputs.publish == 'true'
+        if: steps.sync.outputs.build == 'true'
         env:
           PUBLIC_SCOPE: ${{ steps.sync.outputs.scope }}
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/guard.ts
+      - name: Check existing Pages site
+        if: steps.sync.outputs.build == 'true'
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+        with:
+          enablement: false
+      - name: Upload verified candidate
+        if: steps.sync.outputs.build == 'true'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+          retention-days: 1
+      - name: Remember a verified candidate only while waiting for activation
+        if: steps.mode.outputs.mode == 'legacy' && steps.sync.outputs.build == 'true'
+        run: cp .origin/candidate.json .origin/collect/verified-candidate.json
+      - name: Discard migration receipt after activation
+        if: steps.mode.outputs.mode == 'workflow'
+        run: rm -f .origin/collect/verified-candidate.json
       - name: Save validated, projected public data only
         if: steps.sync.outputs.save == 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -108,17 +139,6 @@ jobs:
             .origin/search
             .origin/cache-day.json
           key: origin-public-v2-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Check existing Pages site
-        if: steps.sync.outputs.publish == 'true'
-        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-        with:
-          enablement: false
-      - name: Upload verified candidate
-        if: steps.sync.outputs.publish == 'true'
-        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
-        with:
-          path: dist
-          retention-days: 1
 
   deploy:
     name: Deploy and verify

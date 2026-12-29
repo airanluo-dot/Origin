@@ -25,6 +25,12 @@
 - CI 校验使用固定 SHA 的 GitHub 官方 Actions。PR 使用独立合成数据，不接收发布权限。补丁审核和月度汇总通过隔离测试，没有为测试发起真实合并或月报写入。
 - 生产页面通过 HTML 结构、静态链接、目录与锚点、图像头、JSON/XML、发布附件 ID、无效及撤回文件、脚本摘要、搜索定位、目录范围和首页压缩体积检查后才可上传。工作流还在上传及正式部署前核对 GitHub 的当前主分支和公开范围。
 
+## GitHub 上的真实运行
+
+[首次运行 52580285559](https://github.com/airanluo-dot/Origin/actions/runs/52580285559) 在 GitHub 的托管环境中使用内置令牌采集 7 个仓库、126 条发行、75 份文档，完成 78 项单测、类型检查、整站校验、10 项 Chromium 检查和 Pages 产物上传。新源码中的 Origin 自述增加了索引章节。GitHub 拒绝了本次部署，原因是当时的 github-pages 环境只允许 gh-pages，main 不在范围内。这条记录不代表上线。后续加入了待启用状态和回归测试，防止配置未变时反复发起部署。
+
+Dependabot 的两个真实大版本提案分别覆盖 [TypeScript 7](https://github.com/airanluo-dot/Origin/pull/1) 与 [Node 类型 26](https://github.com/airanluo-dot/Origin/pull/2)。前者因 Astro 校验器对 TypeScript 的版本要求而未通过安装，后者通过构建但超出补丁范围，低风险审核明确跳过。两个提案都没有被自动合并。
+
 ## 性能
 
 Lighthouse 13.9.1、Headless Chromium 156，使用本机压缩静态预览和 Lighthouse 的移动及桌面配置。每种运行三次，分别取指标中位数，[逐轮原始指标](evidence/lighthouse.json) 可供复核。性能分会随共享机器负载、网络和缓存状态变化。

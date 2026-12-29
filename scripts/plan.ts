@@ -75,3 +75,13 @@ export async function readLive(fetcher = globalThis.fetch) {
   }
   throw new Error('无法核实当前 Pages 版本，保留原部署。')
 }
+
+/** A legacy Pages site may still be serving a user-approved version. Keep its
+ * candidate receipt separate. The first run after activation always compares
+ * with Pages itself, including when a valid candidate already exists in cache. */
+export function deliveryPlan(next: Manifest, live: Manifest | undefined, mode: string, prepared?: Manifest) {
+  if (mode !== 'workflow' && mode !== 'legacy') throw new Error('无法核实当前 Pages 发布来源')
+  const pending = mode === 'legacy'
+  const { publish: build, reason } = plan(next, pending ? prepared : live)
+  return { build, publish: build && !pending, reason, pending }
+}

@@ -12,6 +12,10 @@ node ops/activate.mjs --apply
 
 已具备源码与工作流时，也可以仅在 [Pages 设置](https://github.com/airanluo-dot/Origin/settings/pages) 将来源选为 GitHub Actions，核实 [环境设置](https://github.com/airanluo-dot/Origin/settings/environments) 允许 `main`，再在 [Publish Origin](https://github.com/airanluo-dot/Origin/actions/workflows/publish.yml) 使用 Run workflow。
 
+### 保留旧站的待启用状态
+
+如果平台仍返回 `build_type: legacy`，工作流继续读取公开变更并验证候选版本，在摘要中明确标注 **Pages activation required**。部署任务跳过，原站继续由现有分支提供服务。已通过浏览器与数据校验的候选收据放在独立缓存里。内容相同的后续检查不再重复构建候选。切换为 Actions 后，工作流只比对真正线上收据，首次启用会重新核验并部署。发布工作流显示绿色时仍需核对部署步骤和实际页面。
+
 ## 日常检查
 
 - 访问 [状态页](https://airanluo-dot.github.io/Origin/status/)。数据更新时间可能长期保持不变。最近成功同步来自采集步骤，最近成功部署来自 GitHub 的部署状态，两者含义不同。
