@@ -1,0 +1,435 @@
+---
+import type { Project } from '../lib/model'
+import { mediaKey, summary, usableWebsite } from '../lib/presentation'
+import { currentDownloads } from '../lib/releases'
+import { projectUrl, site } from '../lib/paths'
+import Cover from './Cover.astro'
+import Icon from './Icon.astro'
+interface Props {
+  items: Project[]
+}
+const { items } = Astro.props
+---
+
+{items.length > 0 && (
+  <section
+    class="spotlight wide"
+    aria-label="精选项目"
+    aria-roledescription="轮播"
+    tabindex="0"
+    data-slider
+    id="software"
+  >
+    <div aria-live="polite" class="slides">
+      {items.map((p, index) => {
+        const canDownload = currentDownloads(p).length > 0
+        const web = usableWebsite(p)
+        return (
+          <article
+            class:list={['slide', mediaKey(p) || 'neutral']}
+            data-slide
+            hidden={index !== 0}
+            aria-roledescription="幻灯片"
+            aria-label={String(index + 1) + ' / ' + items.length}
+          >
+            <div class="canvas">
+              <Cover p={p} featured eager={index === 0} />
+            </div>
+            <div class="copy-area">
+              <h2>{p.name}</h2>
+              <p>{summary(p)}</p>
+              <div class="hero-actions">
+                <a class="btn primary" href={projectUrl(p)}>
+                  了解详情
+                </a>
+                {canDownload ? (
+                  <a class="btn alt" href={site('downloads/?project=' + p.slug)}>
+                    <Icon name="download" size={22} />
+                    下载
+                  </a>
+                ) : web ? (
+                  <a class="btn alt" href={web}>
+                    访问官网
+                    <Icon name="arrow-up-right" size={20} />
+                  </a>
+                ) : (
+                  <a class="btn alt" href={p.repository}>
+                    查看源码
+                    <Icon name="arrow-up-right" size={20} />
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        )
+      })}
+    </div>
+    {items.length > 1 && (
+      <div class="slide-controls js-only">
+        <div class="dots">
+          {items.map((p, i) => (
+            <button
+              type="button"
+              data-to={i}
+              aria-label={'展示 ' + p.name}
+              aria-current={i === 0 ? 'true' : 'false'}
+            ></button>
+          ))}
+        </div>
+        <div class="arrows">
+          <button type="button" data-prev aria-label="上一个项目">
+            <Icon name="chevron-left" size={24} />
+          </button>
+          <button type="button" data-next aria-label="下一个项目">
+            <Icon name="chevron-right" size={24} />
+          </button>
+        </div>
+      </div>
+    )}
+  </section>
+)}
+<script>
+  for (const slider of document.querySelectorAll<HTMLElement>('[data-slider]')) {
+    const slides = Array.from(slider.querySelectorAll<HTMLElement>('[data-slide]'))
+    const dots = Array.from(slider.querySelectorAll<HTMLButtonElement>('[data-to]'))
+    let current = 0
+    function show(n: number) {
+      current = (n + slides.length) % slides.length
+      slides.forEach((slide, i) => {
+        slide.hidden = i !== current
+      })
+      dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)))
+      slider.dataset.current = String(current)
+    }
+    dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)))
+    slider.querySelector('[data-prev]')?.addEventListener('click', () => show(current - 1))
+    slider.querySelector('[data-next]')?.addEventListener('click', () => show(current + 1))
+    slider.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault()
+        if (e.target instanceof Element && e.target.closest('[data-slide]'))
+          slider.focus({ preventScroll: true })
+        show(current + (e.key === 'ArrowLeft' ? -1 : 1))
+      }
+    })
+    let start: { x: number; y: number } | undefined
+    slider.addEventListener(
+      'touchstart',
+      (e) => {
+        const t = e.touches[0]
+        start = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : undefined
+      },
+      { passive: true },
+    )
+    slider.addEventListener(
+      'touchend',
+      (e) => {
+        if (!start) return
+        const dx = e.changedTouches[0].clientX - start.x,
+          dy = e.changedTouches[0].clientY - start.y
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.6) show(current + (dx < 0 ? 1 : -1))
+        start = undefined
+      },
+      { passive: true },
+    )
+  }
+</script>
+<style>
+  .spotlight {
+    position: relative;
+    margin-top: clamp(14px, 1.95vw, 30px);
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: clamp(24px, 2.14vw, 36px);
+    color: white;
+    background: #020526;
+    outline-offset: 5px;
+  }
+  .slides {
+    display: grid;
+  }
+  .slide {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    min-height: clamp(385px, 30.1vw, 474px);
+    grid-area: 1/1;
+    color: white;
+    background: var(--back, #10122a);
+  }
+  .dropspace {
+    --back: #02062a;
+  }
+  .novaclip {
+    --back: #0d0114;
+  }
+  .hoyopro {
+    --back: #f5eee6;
+    color: #211917;
+  }
+  .lifeos {
+    --back: #08352f;
+  }
+  .reviewplan {
+    --back: #0e467f;
+  }
+  .bonfire {
+    --back: #201038;
+  }
+  .canvas {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 65.4%;
+    z-index: -1;
+    mask-image: linear-gradient(to right, transparent, #000 15%);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 15%);
+  }
+  .canvas :global(.artwork) {
+    background: transparent;
+  }
+  .copy-area {
+    margin-left: 4.75%;
+    width: 41%;
+    padding: 52px 0 82px;
+  }
+  .copy-area h2 {
+    font-size: clamp(45px, 5vw, 79px);
+    font-weight: 745;
+    letter-spacing: -0.044em;
+    line-height: 1.1;
+  }
+  .copy-area p {
+    margin-top: 15px;
+    font-size: clamp(20px, 2.29vw, 36px);
+    letter-spacing: -0.025em;
+    line-height: 1.4;
+    font-weight: 520;
+    max-width: 95%;
+    text-wrap: pretty;
+  }
+  .slide:not(.dropspace) .copy-area p {
+    font-size: clamp(19px, 1.85vw, 30px);
+  }
+  .hero-actions {
+    display: flex;
+    gap: clamp(10px, 1.36vw, 22px);
+    margin-top: clamp(24px, 2.1vw, 34px);
+    flex-wrap: wrap;
+  }
+  .hero-actions .btn {
+    font-size: clamp(16px, 1.34vw, 21px);
+    height: clamp(46px, 3.58vw, 56px);
+    padding: 0 clamp(25px, 2.55vw, 42px);
+    font-weight: 575;
+  }
+  .hero-actions .primary {
+    background: white;
+    color: #101014;
+  }
+  .hero-actions .alt {
+    background: #ffffff10;
+    color: white;
+    border: 1.4px solid #ffffffdd;
+  }
+  .hoyopro .hero-actions .primary {
+    background: #211917;
+    color: white;
+  }
+  .hoyopro .hero-actions .alt {
+    background: #fff7;
+    color: #211917;
+    border-color: #211917;
+  }
+  .slide-controls,
+  .dots,
+  .arrows,
+  .arrows button,
+  .dots button {
+    display: flex;
+    align-items: center;
+  }
+  .slide-controls {
+    position: absolute;
+    left: 3%;
+    right: 2.45%;
+    bottom: 5.4%;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .dots,
+  .arrows {
+    pointer-events: auto;
+  }
+  .dots button {
+    justify-content: center;
+    min-width: 28px;
+    height: 44px;
+    padding: 0 6px;
+  }
+  .dots button:after {
+    content: '';
+    display: block;
+    width: 9px;
+    height: 9px;
+    border-radius: 10px;
+    background: currentColor;
+    opacity: 0.42;
+    transition:
+      width 0.3s,
+      opacity 0.3s;
+  }
+  .dots button[aria-current='true']:after {
+    width: 43px;
+    opacity: 1;
+  }
+  .dots button:hover:after {
+    opacity: 0.82;
+  }
+  .arrows {
+    gap: 14px;
+  }
+  .arrows button {
+    width: 46px;
+    height: 46px;
+    justify-content: center;
+    background: #24284d80;
+    border: 1px solid #ffffff80;
+    border-radius: 50%;
+    transition: background 0.2s;
+  }
+  .arrows button:hover {
+    background: #ffffff52;
+  }
+  .spotlight:has(.slide.hoyopro:not([hidden])) .slide-controls {
+    color: #211917;
+  }
+  .spotlight:has(.slide.hoyopro:not([hidden])) .arrows button {
+    background: #ffffffad;
+    border-color: #48372f69;
+  }
+  .spotlight[data-current] .slide:not([hidden]) .copy-area {
+    animation: emerge 0.38s ease-out;
+  }
+  @keyframes emerge {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (max-width: 1000px) {
+    .copy-area {
+      width: 44%;
+    }
+    .hero-actions .btn {
+      padding: 0 20px;
+    }
+    .canvas {
+      width: 64%;
+      mask-image: linear-gradient(to right, transparent, #000 23%);
+    }
+    .copy-area h2 {
+      font-size: clamp(39px, 5.4vw, 56px);
+    }
+  }
+  @media (max-width: 740px) {
+    .spotlight {
+      margin-top: 9px;
+      border-radius: 22px;
+    }
+    .slide {
+      display: block;
+      min-height: 0;
+    }
+    .canvas {
+      width: 100%;
+      height: 61%;
+      bottom: 0;
+      top: auto;
+      mask-image: linear-gradient(to bottom, transparent, #000 22%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%);
+    }
+    .copy-area {
+      padding: clamp(26px, 6.5vw, 42px) 0 clamp(240px, 62vw, 352px);
+      margin-left: 7%;
+      width: 87%;
+    }
+    .copy-area h2 {
+      font-size: clamp(38px, 10.5vw, 56px);
+    }
+    .copy-area p,
+    .slide:not(.dropspace) .copy-area p {
+      margin-top: 9px;
+      font-size: clamp(17px, 4.6vw, 22px);
+      max-width: 100%;
+      text-shadow: 0 1px 4px #0001;
+    }
+
+    .hero-actions {
+      gap: 12px;
+      margin-top: 19px;
+    }
+    .hero-actions .btn {
+      font-size: 16px;
+      min-height: 42px;
+      height: 42px;
+      padding: 0 22px;
+      gap: 7px;
+    }
+    .hero-actions .btn :global(.icon) {
+      width: 18px !important;
+      height: 18px !important;
+    }
+    .slide-controls {
+      bottom: 12px;
+      left: 4%;
+      right: 4%;
+    }
+    .arrows {
+      gap: 8px;
+    }
+    .arrows button {
+      width: 40px;
+      height: 40px;
+      background: #08082260;
+    }
+    .dots button {
+      min-width: 26px;
+      padding: 2px 5px;
+    }
+    .dots button:after {
+      width: 7px;
+      height: 7px;
+      box-shadow: 0 1px 4px #0004;
+    }
+    .dots button[aria-current='true']:after {
+      width: 26px;
+    }
+    .slide:not(.hoyopro)::after {
+      position: absolute;
+      content: '';
+      inset: 78% 0 0;
+      background: linear-gradient(transparent, #0004);
+      pointer-events: none;
+    }
+  }
+  @media (max-width: 380px) {
+    .hero-actions .btn {
+      padding: 0 15px;
+    }
+    .hero-actions {
+      gap: 9px;
+    }
+    .arrows button {
+      width: 36px;
+      height: 36px;
+    }
+    .dots button {
+      min-width: 25px;
+    }
+  }
+</style>

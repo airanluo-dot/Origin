@@ -1,0 +1,115 @@
+---
+import Icon from './Icon.astro'
+import { projects } from '../lib/data'
+const aliases = Object.fromEntries(projects.flatMap((p) => p.aliases.map((alias) => [alias, p.slug])))
+interface Field {
+  name: string
+  title: string
+  options: (string | { value: string; label: string })[]
+}
+interface Props {
+  fields: Field[]
+  search?: string
+  noun?: string
+}
+const { fields, search, noun = '项' } = Astro.props
+---
+
+<form class="tools js-only" data-filters data-aliases={JSON.stringify(aliases)} data-noun={noun}>
+  {search && (
+    <label class="query">
+      <Icon name="search" size={20} />
+      <input
+        class="control"
+        maxlength="100"
+        type="search"
+        name="q"
+        placeholder={search}
+        aria-label={search}
+      />
+    </label>
+  )}
+  {fields.map((f) => (
+    <select class="control" name={f.name} aria-label={f.title}>
+      <option value="">{f.title}</option>
+      {f.options.map((o) =>
+        typeof o === 'string' ? <option value={o}>{o}</option> : <option value={o.value}>{o.label}</option>,
+      )}
+    </select>
+  ))}
+  <div class="tools-end">
+    <span aria-live="polite" class="sub" data-results></span>
+    <button type="reset">重置</button>
+  </div>
+</form>
+<div class="empty" hidden data-empty>
+  没有符合条件的结果。请调整筛选条件。
+</div>
+<script>
+  import '../client/filters'
+</script>
+<style>
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 12px 14px;
+    flex-wrap: wrap;
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 30px;
+  }
+  .tools select {
+    min-width: 132px;
+    max-width: min(235px, 100%);
+  }
+  .tools-end {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    gap: 16px;
+  }
+  .tools-end button {
+    min-height: 44px;
+    padding: 0 4px;
+  }
+  .tools-end button:hover {
+    text-decoration: underline;
+  }
+  .query {
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+  .query input {
+    padding-left: 46px;
+    width: 245px;
+  }
+  .query :global(svg) {
+    position: absolute;
+    left: 17px;
+    pointer-events: none;
+  }
+  @media (max-width: 690px) {
+    .tools {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+    }
+    .tools-end,
+    .query {
+      grid-column: 1/-1;
+    }
+    .tools-end {
+      width: 100%;
+      justify-content: space-between;
+    }
+    .tools select,
+    .tools .query input {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+    }
+  }
+</style>

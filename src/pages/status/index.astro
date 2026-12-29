@@ -1,0 +1,162 @@
+---
+import Site from '../../layouts/Site.astro'
+import Icon from '../../components/Icon.astro'
+import { report, state, snapshot } from '../../lib/data'
+import { nextCheck, PUBLISH } from '../../lib/health'
+import { site, SOURCE } from '../../lib/paths'
+import { date } from '../../lib/presentation'
+const workflow = SOURCE + '/actions/workflows/' + PUBLISH
+const initial = state.runUrl ? nextCheck(report.checkedAt) : null
+---
+
+<Site
+  title="系统状态"
+  description="查看 Origin 最近一次真实采集、GitHub Actions 定时检查及 GitHub Pages 发布状态。"
+>
+  <article
+    class="copy"
+    data-checked={report.checkedAt}
+    data-ci={String(!!state.runUrl)}
+    data-status={report.status}
+  >
+    <div class="page-head">
+      <h1>系统状态</h1>
+      <a href={workflow} class="more">
+        运行记录 <Icon name="arrow-up-right" size={19} />
+      </a>
+    </div>
+    <div class="indicator" role="status">
+      <span id="light"></span>
+      <h2 id="headline">{report.status === 'partial' ? '部分快照待刷新' : '已载入公开快照'}</h2>
+    </div>
+    <p id="evidence-mode" class="muted">
+      当前为静态记录。实际运行与部署时间以 GitHub 的公开记录为准。
+    </p>
+    <dl>
+      <div>
+        <dt>采集状态</dt>
+        <dd id="collection">{report.status === 'partial' ? '部分成功' : '快照采集成功'}</dd>
+      </div>
+      <div>
+        <dt>最近成功同步</dt>
+        <dd id="success">
+          {report.lastSuccess ? (
+            <a href={state.runUrl ?? site('api/v2/status.json')}>{date(report.lastSuccess, true)}</a>
+          ) : (
+            '暂无完整记录'
+          )}
+        </dd>
+      </div>
+      <div>
+        <dt>数据更新时间</dt>
+        <dd>
+          <a href={site('api/v2/projects.json')}>{date(snapshot.updatedAt, true)}</a>
+        </dd>
+      </div>
+      <div>
+        <dt>最近成功部署</dt>
+        <dd id="deployment">
+          <a href={SOURCE + '/deployments/github-pages'}>查看 GitHub Pages 记录</a>
+        </dd>
+      </div>
+      <div>
+        <dt>最近定时检查</dt>
+        <dd id="scheduled">待核实</dd>
+      </div>
+      <div>
+        <dt>下次预计检查</dt>
+        <dd id="next">{initial ? date(initial, true) + '（按排程）' : '尚未确认排程'}</dd>
+      </div>
+      <div>
+        <dt>失败摘要</dt>
+        <dd id="failure">{report.warnings.join('。') || '本次采集未记录错误'}</dd>
+      </div>
+    </dl>
+    <div class="sub flow">
+      <p>
+        时间为北京时间。计划在每小时第 23 分钟检查。GitHub
+        可能延迟、跳过或停用定时任务。连续三小时没有定时记录时，状态页会提示核查。
+      </p>
+      <p>页面只在公开内容或源码改变时重新部署。上次成功同步、数据更新时间与部署时间可能不同。</p>
+      <p>
+        快照中的项目共 {snapshot.projects.length} 个。
+        <a class="link" href={site('api/v2/status.json')}>
+          查看快照记录
+        </a>{' '}
+        ·{' '}
+        <a class="link" href={SOURCE + '/blob/main/docs/operations.md'}>
+          运行与恢复说明
+        </a>
+      </p>
+    </div>
+  </article>
+</Site>
+<script>
+  import '../../client/status'
+</script>
+<style>
+  .copy {
+    max-width: 950px;
+  }
+  .indicator {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 12px;
+  }
+  .indicator h2 {
+    font-size: clamp(22px, 2vw, 30px);
+  }
+  #light {
+    height: 14px;
+    width: 14px;
+    border-radius: 50%;
+    background: #888892;
+  }
+  article[data-state='success'] #light {
+    background: #23ac59;
+  }
+  article[data-state='failed'] #light {
+    background: #ec5d4d;
+  }
+  article[data-state='partial'] #light {
+    background: #eda825;
+  }
+  article[data-state='running'] #light {
+    background: var(--blue);
+  }
+  dl {
+    margin: 34px 0;
+    border-top: 1px solid var(--line);
+    font-size: 17px;
+  }
+  dl div {
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  dt {
+    min-width: 34%;
+    color: var(--muted);
+  }
+  dd :global(a) {
+    color: var(--blue);
+  }
+  dd :global(a:hover) {
+    text-decoration: underline;
+  }
+  @media (max-width: 660px) {
+    dl div {
+      display: block;
+      padding: 15px 0;
+    }
+    dt {
+      font-size: 14px;
+    }
+    dd {
+      font-size: 16px;
+    }
+  }
+</style>

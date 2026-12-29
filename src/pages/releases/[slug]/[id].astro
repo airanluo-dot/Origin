@@ -1,0 +1,95 @@
+---
+import Site from '../../../layouts/Site.astro'
+import Prose from '../../../components/Prose.astro'
+import Icon from '../../../components/Icon.astro'
+import Files from '../../../components/Files.astro'
+import Redirect from '../../../components/Redirect.astro'
+import { projects } from '../../../lib/data'
+import { releaseUrl, site, projectUrl } from '../../../lib/paths'
+import { date, channelNames, plainText, mediaKey } from '../../../lib/presentation'
+import { latest } from '../../../lib/releases'
+import '../../../styles/article.css'
+export function getStaticPaths() {
+  return projects.flatMap((p) =>
+    p.releases.flatMap((r) =>
+      [p.slug, ...p.aliases].map((slug) => ({
+        params: { slug, id: String(r.id) },
+        props: { p, r, redirect: slug !== p.slug },
+      })),
+    ),
+  )
+}
+const { p, r, redirect } = Astro.props
+const current = latest(p, 'stable')
+const key = mediaKey(p)
+const title = p.name + ' ' + r.tag
+---
+
+{redirect ? (
+  <Redirect to={releaseUrl(p, r)} name={title} />
+) : (
+  <Site
+    article
+    title={title + ' · ' + channelNames[r.channel]}
+    description={plainText(r.body, 150) || r.title}
+    og={key ? 'og/' + key + '.jpg' : undefined}
+  >
+    <article class="copy article-page" data-release={String(r.id)}>
+      <div class="path flex">
+        <a href={site('releases/')}>版本中心</a>
+        <Icon name="chevron-right" size={15} />
+        <a href={projectUrl(p)}>{p.name}</a>
+        <Icon name="chevron-right" size={15} />
+        <span class:list={['badge', r.channel]}>{channelNames[r.channel]}</span>
+      </div>
+      <h1>{title}</h1>
+      <div class="byline flex">
+        <time datetime={r.publishedAt}>{date(r.publishedAt, true)} 发布</time>
+        {!!r.platforms.length && <span>{r.platforms.join(' · ')}</span>}
+        <a class="link" href={r.url}>
+          GitHub 原文
+          <Icon name="arrow-up-right" size={17} />
+        </a>
+        {!!r.assets.length && (
+          <a class="link" href="#downloads">
+            发行文件 <Icon name="arrow-down" size={17} />
+          </a>
+        )}
+      </div>
+      {p.stale.length > 0 && <p class="notice">当前展示上次核验的快照，发布状态请以 GitHub 为准。</p>}
+      {r.channel === 'withdrawn' && <p class="notice">此版本已撤回，已移除下载入口。{r.withdrawal}</p>}
+      {current && current.id !== r.id && (
+        <p class="release-tip">
+          当前正式版为{' '}
+          <a class="link" href={releaseUrl(p, current)}>
+            {current.tag}
+          </a>
+          。
+        </p>
+      )}
+      <h2 class="note-heading">{r.title && r.title !== title && r.title !== r.tag ? r.title : '发行说明'}</h2>
+      <Prose project={p} record={r} />
+      <section class="section divider" id="downloads">
+        <div class="section-heading">
+          <h2>发行文件</h2>
+        </div>
+        {r.assets.length ? (
+          <Files assets={r.assets} project={p.name} tag={r.tag} />
+        ) : (
+          <p class="empty">
+            {r.channel === 'withdrawn' ? '此版本已停止分发。' : '此版本暂无公开发布的附件。'}
+          </p>
+        )}
+      </section>
+      <div class="flex section">
+        <a class="btn secondary" href={site('releases/?project=' + p.slug)}>
+          全部版本
+        </a>
+        <a class="link" href={site('docs/?project=' + p.slug + '&version=' + encodeURIComponent(r.tag))}>
+          检索这个版本
+          <Icon name="chevron-right" size={17} />
+        </a>
+      </div>
+    </article>
+  </Site>
+)}

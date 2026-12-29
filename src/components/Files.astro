@@ -1,0 +1,205 @@
+---
+import Icon from './Icon.astro'
+import { assetNames, byteSize } from '../lib/presentation'
+import { isPackage } from '../lib/releases'
+import type { Asset } from '../lib/model'
+interface Props {
+  assets: Asset[]
+  project: string
+  tag: string
+  compact?: boolean
+}
+const { assets, project, tag, compact = false } = Astro.props
+const priority = ['installer', 'portable', 'archive', 'checksum', 'document', 'source', 'other', 'metadata']
+const sorted = [...assets].sort(
+  (a, b) => priority.indexOf(a.kind) - priority.indexOf(b.kind) || a.name.localeCompare(b.name),
+)
+const focus = compact ? sorted.filter((a) => isPackage(a) || a.kind === 'checksum') : sorted
+const extra = sorted.filter((a) => !focus.includes(a))
+---
+
+{focus.length > 0 && (
+  <div class="files">
+    {focus.map((a) => (
+      <div data-file-arch={a.arch || ''} class="file">
+        <div class="file-icon">
+          <Icon
+            name={
+              a.kind === 'checksum'
+                ? 'shield-check'
+                : a.kind === 'source'
+                  ? 'file-code'
+                  : a.kind === 'document'
+                    ? 'file-text'
+                    : 'download'
+            }
+            size={21}
+          />
+        </div>
+        <div class="file-title">
+          <strong>{a.kind === 'other' && isPackage(a) ? '程序文件' : assetNames[a.kind]}</strong>
+          <span class="filename">{a.name}</span>
+          <span class="sub size">{byteSize(a.size)}</span>
+          {!compact && a.platform && (
+            <span class="sub">
+              {a.platform} {a.arch}
+            </span>
+          )}
+          {a.linkStatus === 'unknown' && <small class="muted">链接待核验</small>}
+          {a.linkStatus === 'moved' && <small class="muted">链接已迁移</small>}
+        </div>
+        {a.available && a.linkStatus !== 'missing' ? (
+          <a
+            class="btn small"
+            href={a.url}
+            rel="noreferrer"
+            data-download={a.id}
+            aria-label={'下载 ' + project + ' ' + tag + ' ' + a.name}
+          >
+            <Icon name="download" size={17} />
+            <span>下载</span>
+          </a>
+        ) : (
+          <span class="badge failed">链接失效</span>
+        )}
+      </div>
+    ))}
+  </div>
+)}
+{extra.length > 0 && (
+  <details class="extra">
+    <summary>
+      {extra.every((a) => a.kind === 'metadata') ? '更新清单' : '其他发行文件'}（{extra.length}）
+    </summary>
+    <ul>
+      {extra.map((a) => (
+        <li>
+          {a.available ? (
+            <a class="link" href={a.url}>
+              {a.name}
+            </a>
+          ) : (
+            a.name + ' · 链接失效'
+          )}{' '}
+          <span class="muted">{byteSize(a.size)}</span>
+        </li>
+      ))}
+    </ul>
+  </details>
+)}
+{sorted.some((a) => a.digest) && (
+  <details class="extra digests">
+    <summary>查看 SHA-256 摘要</summary>
+    <dl>
+      {sorted
+        .filter((a) => a.digest)
+        .map((a) => (
+          <>
+            <dt>{a.name}</dt>
+            <dd>
+              <code>{a.digest?.slice(7)}</code>
+            </dd>
+          </>
+        ))}
+    </dl>
+  </details>
+)}
+<style>
+  .files {
+    border-radius: 18px;
+    padding: 6px clamp(16px, 2.6vw, 42px);
+    background: var(--subtle);
+  }
+  .file {
+    display: flex;
+    gap: clamp(14px, 2vw, 32px);
+    align-items: center;
+    padding: 18px 0;
+    min-height: 78px;
+  }
+  .file + .file {
+    border-top: 1px solid var(--line);
+  }
+  .file-icon {
+    flex: none;
+    background: var(--hover);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+  }
+  .file-title {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    flex: 1;
+    min-width: 0;
+    column-gap: 18px;
+    row-gap: 2px;
+    color: var(--muted);
+  }
+  .file-title strong {
+    font-size: clamp(16px, 1.3vw, 20px);
+    font-weight: 650;
+    color: var(--ink);
+  }
+  .filename {
+    font-size: clamp(15px, 1.19vw, 18px);
+  }
+  .file a.btn {
+    flex-shrink: 0;
+    min-width: 108px;
+    font-size: 16px;
+  }
+  .extra {
+    font-size: 15px;
+    color: var(--muted);
+    margin-top: 13px;
+  }
+  .extra ul,
+  .extra dl {
+    list-style: none;
+    padding-left: 1.3em;
+  }
+  .extra dt {
+    margin-top: 10px;
+    font-weight: 570;
+    color: var(--ink);
+  }
+  .extra code {
+    font-size: 13px;
+  }
+  .extra summary {
+    font-weight: 470;
+    width: fit-content;
+  }
+  @media (max-width: 730px) {
+    .file-icon {
+      display: none;
+    }
+    .file {
+      gap: 10px;
+      padding: 16px 0;
+    }
+    .file a.btn {
+      padding: 8px 13px;
+      font-size: 14px;
+      min-width: 74px;
+    }
+    .file-title {
+      flex-direction: column;
+      gap: 3px;
+    }
+    .filename {
+      font-size: 14px;
+      line-height: 1.42;
+    }
+    .size {
+      font-size: 13px;
+    }
+    .files {
+      padding-block: 2px;
+    }
+  }
+</style>

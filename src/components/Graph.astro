@@ -1,0 +1,142 @@
+---
+import Icon from './Icon.astro'
+import { projects } from '../lib/data.ts'
+import { projectUrl } from '../lib/paths.ts'
+import { mediaKey } from '../lib/presentation.ts'
+import { relationNames } from '../lib/graph-view.ts'
+import '../styles/discovery.css'
+import '../styles/graph.css'
+// Preserve the original gallery's visual order only. All discovered nodes still participate.
+const positions = ['dropspace', 'hoyopro', 'bonfire', 'novaclip', 'lifeos', 'reviewplan']
+const order = positions.flatMap((key) => projects.filter((p) => mediaKey(p) === key).map((p) => p.id))
+---
+
+<section id="project-graph" aria-label="探索项目之间的关系" data-order={order.join(',')}>
+  <form class="discovery-tools js-only" role="search" aria-label="在图谱内搜索">
+    <label class="control discovery-field">
+      <span class="sr-only">搜索项目</span>
+      <Icon name="search" size={20} />
+      <input type="search" name="q" placeholder="搜索项目" maxlength="100" autocomplete="off" />
+    </label>
+    <select class="control" name="platform" aria-label="按平台筛选">
+      <option value="">全部平台</option>
+    </select>
+    <select class="control" name="language" aria-label="按语言筛选">
+      <option value="">全部语言</option>
+    </select>
+    <select class="control" name="relation" aria-label="按关系筛选">
+      <option value="">全部关系</option>
+      {Object.entries(relationNames).map(([key, label]) => (
+        <option value={key}>{label}</option>
+      ))}
+    </select>
+    <div class="graph-modes" role="group" aria-label="显示方式">
+      <button data-view="map" type="button" aria-pressed="true">
+        图谱
+      </button>
+      <button data-view="list" type="button" aria-pressed="false">
+        列表
+      </button>
+    </div>
+  </form>
+  <p class="sr-only" role="status"></p>
+  <div class="graph-note empty" hidden>
+    <p></p>
+    <button type="button" class="link" hidden data-retry>
+      重新加载
+    </button>
+    <button type="button" class="link" hidden data-reset>
+      清除筛选
+    </button>
+  </div>
+  <div class="graph-board js-only" aria-busy="true">
+    <div class="graph-visual">
+      <p id="graph-help" class="sr-only">
+        用方向键选择相邻项目，回车聚焦。加减键缩放，按 0 还原。可拖动项目或空白区域调整位置。
+      </p>
+      <div
+        class="graph-viewport"
+        role="group"
+        aria-label="交互式项目图谱"
+        aria-describedby="graph-help"
+        tabindex="0"
+      >
+        <div class="graph-world">
+          <svg class="graph-lines" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+          <div class="graph-points"></div>
+        </div>
+      </div>
+      <div class="graph-toolbar">
+        <div class="graph-zoom" role="group" aria-label="调整图谱视图">
+          <button type="button" data-zoom="in" title="放大" aria-label="放大">
+            <Icon name="plus" size={21} />
+          </button>
+          <button type="button" data-zoom="out" title="缩小" aria-label="缩小">
+            <Icon name="minus" size={21} />
+          </button>
+          <button type="button" data-zoom="fit" title="还原视图" aria-label="还原视图">
+            <Icon name="maximize" size={19} />
+          </button>
+        </div>
+        <ul class="graph-legend" aria-label="关系图例">
+          {Object.entries(relationNames).map(([key, label]) => (
+            <li data-kind={key}>{label}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <div class="graph-list" hidden>
+      <h2 class="sr-only">项目列表</h2>
+      <ul></ul>
+    </div>
+    <aside class="graph-details" aria-label="当前项目" hidden>
+      <div class="graph-focal">
+        <div class="graph-avatar"></div>
+        <div>
+          <h2 tabindex="-1"></h2>
+          <p></p>
+          <span class="sub" data-labels hidden></span>
+        </div>
+      </div>
+      <div class="graph-facts">
+        <div class="graph-platforms"></div>
+        <a class="link" data-project>
+          查看项目 <Icon name="arrow-up-right" size={18} />
+        </a>
+      </div>
+      <div class="graph-connections">
+        <h3>相关项目</h3>
+        <p class="muted sub" hidden>
+          暂无符合条件的公开关联。
+        </p>
+        <ul></ul>
+      </div>
+    </aside>
+  </div>
+  <template id="graph-fallback">
+    <Icon name="package" />
+  </template>
+  <template id="graph-icons">
+    <Icon name="chevron-right" size={17} />
+    <Icon name="monitor" size={17} />
+    <Icon name="smartphone" size={17} />
+    <Icon name="globe" size={17} />
+  </template>
+  <noscript>
+    <p class="notice">交互图谱需要启用 JavaScript。可直接从列表查看各项目的公开资料。</p>
+    <ul>
+      {projects.map((p) => (
+        <li>
+          <a class="link" href={projectUrl(p)}>
+            {p.name}
+          </a>{' '}
+          · {p.platforms.join(' · ') || '暂无平台信息'}
+        </li>
+      ))}
+    </ul>
+  </noscript>
+</section>
+<script>
+  import { initGraph } from '../client/graph.ts'
+  initGraph()
+</script>

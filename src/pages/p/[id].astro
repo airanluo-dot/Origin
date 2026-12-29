@@ -1,0 +1,11 @@
+---
+import { projects } from '../../lib/data'
+import { projectUrl } from '../../lib/paths'
+import Redirect from '../../components/Redirect.astro'
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { id: String(p.id) }, props: { p } }))
+}
+const { p } = Astro.props
+---
+
+<Redirect name={p.name} to={projectUrl(p)} />

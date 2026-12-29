@@ -1,0 +1,40 @@
+{
+  "$schema": "./docs/origin.schema.json",
+  "schema": 1,
+  "summary": "个人项目与发布中心",
+  "introduction": "查找软件、网站和开源项目，核对版本来源并获取公开的发行文件。",
+  "platforms": ["Web"],
+  "categories": ["开发工具", "文档与发布"],
+  "logo": "https://airanluo-dot.github.io/Origin/brand/origin-180.png",
+  "features": [
+    {
+      "title": "跟随公开仓库更新",
+      "description": "按仓库身份同步项目、文档、发行说明与下载入口。",
+      "source": "docs/collection.md"
+    },
+    {
+      "title": "区分发布通道",
+      "description": "分别查看正式发行、预发行、开发分支与临时测试产物。",
+      "source": "docs/releases.md"
+    },
+    {
+      "title": "项目内与跨项目搜索",
+      "description": "按项目和版本检索公开资料，在关系图谱中核对共同点和实际关联。",
+      "source": "docs/discovery.md"
+    }
+  ],
+  "faq": [
+    {
+      "question": "为什么看不到刚刚发布的版本？",
+      "answer": "Origin 计划每小时第 23 分钟核验公开数据。请到状态页查看最近的实际运行记录。"
+    },
+    {
+      "question": "需要安装客户端吗？",
+      "answer": "直接在浏览器打开网站即可。检索在浏览器中进行，静态接口无需登录。"
+    }
+  ],
+  "documentation": [
+    { "title": "首次启用与恢复", "url": "docs/operations.md" },
+    { "title": "开放数据协议", "url": "docs/api.md" }
+  ]
+}

@@ -1,0 +1,30 @@
+---
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+interface Props {
+  name: string
+  size?: number
+  class?: string
+}
+const { name, size, class: className } = Astro.props
+if (!/^[a-z0-9-]+$/.test(name)) throw new Error('Unknown icon')
+const github = name === 'github'
+const path = github ? '@primer/octicons/build/svg/mark-github-24.svg' : 'lucide-static/icons/' + name + '.svg'
+const body = readFileSync(join(process.cwd(), 'node_modules', path), 'utf8')
+  .split(/<svg[^>]*>/)[1]
+  .split('</svg>')[0]
+---
+
+<svg
+  class:list={['icon', className]}
+  style={size ? 'width:' + size + 'px;height:' + size + 'px' : undefined}
+  aria-hidden="true"
+  focusable="false"
+  viewBox="0 0 24 24"
+  fill={github ? 'currentColor' : 'none'}
+  stroke={github ? undefined : 'currentColor'}
+  stroke-width="1.9"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  set:html={body}
+/>

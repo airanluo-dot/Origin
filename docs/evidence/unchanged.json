@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "kind": "local-static-candidate",
+  "deployed": false,
+  "runs": [
+    {
+      "checkedAt": "2026-12-29T17:54:34.515Z",
+      "status": "success",
+      "warnings": [],
+      "requests": 73,
+      "cached": 80,
+      "remaining": 14912,
+      "hidden": 0,
+      "lastSuccess": "2026-12-29T17:54:34.515Z",
+      "links": {
+        "checked": 0,
+        "cached": 737,
+        "missing": 0,
+        "moved": 0,
+        "unknown": 0,
+        "deferred": 0
+      },
+      "parsed": 0,
+      "publish": false,
+      "reason": "unchanged",
+      "fingerprint": "082026d1850bd1af1049b24dd9c0212acd5f26cda7f7514f3728afba852f163e"
+    },
+    {
+      "checkedAt": "2026-12-29T17:54:58.438Z",
+      "status": "success",
+      "warnings": [],
+      "requests": 73,
+      "cached": 80,
+      "remaining": 14908,
+      "hidden": 0,
+      "lastSuccess": "2026-12-29T17:54:58.438Z",
+      "links": {
+        "checked": 0,
+        "cached": 737,
+        "missing": 0,
+        "moved": 0,
+        "unknown": 0,
+        "deferred": 0
+      },
+      "parsed": 0,
+      "publish": false,
+      "reason": "unchanged",
+      "fingerprint": "082026d1850bd1af1049b24dd9c0212acd5f26cda7f7514f3728afba852f163e"
+    }
+  ]
+}

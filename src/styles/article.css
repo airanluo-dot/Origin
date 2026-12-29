@@ -1,0 +1,80 @@
+.article-page {
+  max-width: 1010px;
+  padding-top: clamp(36px, 4vw, 65px);
+}
+.article-page .path,
+.article-page .byline {
+  color: var(--muted);
+  gap: 10px 17px;
+}
+.article-page .path {
+  margin-bottom: 22px;
+}
+.article-page .byline {
+  margin: 20px 0 34px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 24px;
+  font-size: 15px;
+}
+.article-page .path a:hover,
+.article-page .byline a:hover {
+  text-decoration: underline;
+}
+.article-page h1 {
+  font-size: clamp(32px, 3.5vw, 54px);
+}
+.article-page .note-heading {
+  margin: 36px 0 24px;
+  font-size: 28px;
+}
+.article-page .release-tip {
+  margin: 20px 0;
+  color: var(--muted);
+}
+.doc-layout.has-aside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 25%);
+  gap: 48px;
+  align-items: start;
+}
+.section-index {
+  position: sticky;
+  top: 95px;
+  max-height: 72vh;
+  overflow: auto;
+  grid-area: 1/2;
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+  scrollbar-width: thin;
+}
+.section-index h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+.section-index a {
+  display: block;
+  padding-block: 5px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.section-index .indent {
+  padding-left: 14px;
+}
+.section-index a:hover {
+  color: var(--blue);
+}
+@media (max-width: 840px) {
+  .doc-layout.has-aside {
+    display: block;
+  }
+  .section-index {
+    position: static;
+    max-height: 200px;
+    margin-bottom: 34px;
+  }
+  .article-page .path,
+  .article-page .byline {
+    font-size: 14px;
+    gap: 6px 11px;
+  }
+}

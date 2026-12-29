@@ -1,0 +1,183 @@
+---
+import { absolute, site, SOURCE, BASE } from '../lib/paths'
+import Icon from '../components/Icon.astro'
+import appearance from '../client/appearance.js?raw'
+import { createHash } from 'node:crypto'
+import '../styles/global.css'
+import '../styles/shell.css'
+Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(appearance).digest('base64')}`)
+interface Props {
+  title?: string
+  description?: string
+  og?: string
+  canonical?: string
+  section?: string
+  noindex?: boolean
+  article?: boolean
+}
+const {
+  title,
+  description = '浏览 Aren Vox 的软件、网站和开源项目，查看各平台发布记录、下载、文档与开发动态。',
+  og = 'og/origin.jpg',
+  canonical,
+  section,
+  noindex = false,
+  article = false,
+} = Astro.props
+const pageTitle = title ? title + ' - Origin' : 'Origin · Aren Vox'
+const links = [
+  ['项目', 'projects'],
+  ['版本', 'releases'],
+  ['下载', 'downloads'],
+  ['图谱', 'graph'],
+  ['文档', 'docs'],
+  ['动态', 'updates'],
+]
+const here = section ?? Astro.url.pathname.slice(BASE.length).split('/')[0]
+const href = absolute(canonical ?? Astro.url.pathname)
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)" />
+    <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme:dark)" />
+    <meta name="description" content={description} />
+    <meta name="author" content="Aren Vox" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>{pageTitle}</title>
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={href} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="Origin" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:url" content={href} />
+    <meta property="og:image" content={absolute(og)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" sizes="32x32" href={site('brand/origin-32.png')} />
+    <link rel="icon" type="image/png" sizes="64x64" href={site('brand/origin-64.png')} />
+    <link rel="apple-touch-icon" sizes="180x180" href={site('brand/origin-180.png')} />
+    <link rel="alternate" type="application/rss+xml" title="Origin RSS" href={site('rss.xml')} />
+    <link rel="alternate" type="application/atom+xml" title="Origin Atom" href={site('atom.xml')} />
+    <link rel="alternate" type="application/feed+json" title="Origin JSON Feed" href={site('feed.json')} />
+    <link rel="sitemap" type="application/xml" href={site('sitemap.xml')} />
+    <script is:inline set:html={appearance}></script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      跳至主要内容
+    </a>
+    <header class="top">
+      <div class="bar page">
+        <a href={site()} class="wordmark" aria-label="Origin 首页">
+          <img src={site('brand/origin-64.png')} width="34" height="34" alt="" />
+          Origin
+        </a>
+        <nav aria-label="主导航" id="global-nav">
+          {links.map(([label, path]) => (
+            <a href={site(path + '/')} aria-current={here === path ? 'page' : undefined}>
+              {label}
+            </a>
+          ))}
+          <a href={site('status/')} class="small-menu">
+            系统状态
+          </a>
+          <a href={site('about/')} class="small-menu">
+            关于
+          </a>
+          <a href={SOURCE} class="small-menu">
+            GitHub <Icon name="arrow-up-right" size={18} />
+          </a>
+        </nav>
+        <div class="toolbar">
+          <a
+            href={site('docs/')}
+            class="tool"
+            id="open-search"
+            aria-label="搜索"
+            title="搜索 (⌘ K)"
+            aria-keyshortcuts="Meta+K Control+K"
+          >
+            <Icon name="search" size={23} />
+          </a>
+          <button class="tool js-only" id="mode" aria-label="切换外观" type="button">
+            <Icon name="moon" size={23} class="dark-icon" />
+            <Icon name="sun" size={23} class="light-icon" />
+          </button>
+          <a href={SOURCE} class="tool gh" aria-label="在 GitHub 查看 Origin" title="GitHub">
+            <Icon name="github" size={24} />
+          </a>
+          <button
+            class="tool small-menu js-only"
+            id="menu"
+            aria-label="打开导航"
+            aria-expanded="false"
+            aria-controls="global-nav"
+          >
+            <Icon name="menu" size={24} class="hamburger" />
+            <Icon name="x" size={24} class="cross" />
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site-footer page">
+      <a class="wordmark" href={site()}>
+        <img src={site('brand/origin-64.png')} width="24" height="24" alt="" />
+        Origin
+      </a>
+      <nav aria-label="页脚导航">
+        <a href={site('about/')}>关于</a>
+        <a href={site('status/')}>系统状态</a>
+        <a href={site('rss.xml')}>RSS</a>
+        <a href={site('api/')}>API</a>
+        <a href={SOURCE}>GitHub</a>
+      </nav>
+      <label class="pref js-only">
+        <span class="sr-only">网站外观</span>
+        <select id="theme" aria-label="网站外观">
+          <option value="system">跟随系统</option>
+          <option value="light">浅色</option>
+          <option value="dark">深色</option>
+        </select>
+      </label>
+      <small>© Aren Vox</small>
+    </footer>
+    <dialog id="finder" aria-labelledby="find-heading">
+      <div class="flex between">
+        <h2 id="find-heading">搜索文档</h2>
+        <button type="button" class="tool" data-close aria-label="关闭搜索">
+          <Icon name="x" size={23} />
+        </button>
+      </div>
+      <form action={site('docs/')} role="search">
+        <input
+          type="search"
+          name="q"
+          maxlength="160"
+          placeholder="项目、版本或关键词"
+          aria-label="项目、版本或关键词"
+          autofocus
+        />
+        <button aria-label="提交搜索" class="btn" type="submit">
+          <Icon name="arrow-right" size={21} />
+        </button>
+      </form>
+      <a class="link" href={site('docs/')}>
+        浏览全部文档
+        <Icon name="chevron-right" size={16} />
+      </a>
+    </dialog>
+    <script>
+      import '../client/shell'
+    </script>
+  </body>
+</html>

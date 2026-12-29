@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-29T17:12:45.102Z",
+  "assets": 733,
+  "unique": 733,
+  "report": {
+    "checked": 648,
+    "cached": 88,
+    "missing": 0,
+    "moved": 0,
+    "unknown": 0,
+    "deferred": 0
+  },
+  "anomalies": []
+}

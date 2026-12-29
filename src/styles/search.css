@@ -1,0 +1,113 @@
+#doc-search .discovery-field {
+  flex: 1 1 360px;
+}
+#doc-search .discovery-tools .btn {
+  padding-block: 10px;
+}
+#doc-search .doc-search-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 34px;
+  gap: 14px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+#doc-search .doc-search-info button {
+  flex: none;
+  min-height: 36px;
+}
+#search-results {
+  padding: 0;
+  list-style: none;
+}
+.doc-result {
+  padding: 25px 0 26px;
+  border-top: 1px solid var(--line);
+}
+.doc-result h2 {
+  font-size: clamp(19px, 1.5vw, 23px);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+.doc-title {
+  display: inline-block;
+}
+.doc-title:hover {
+  color: var(--blue);
+}
+.doc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 0;
+  margin-bottom: 10px;
+  line-height: 1.35;
+}
+.doc-meta > :first-child {
+  color: var(--ink);
+  font-weight: 600;
+}
+.doc-meta > :not(:first-child)::before {
+  content: '·';
+  margin: 0 9px;
+  color: var(--muted);
+}
+.doc-meta [data-fuzzy] {
+  color: var(--blue);
+}
+.doc-snippet {
+  color: var(--muted);
+  line-height: 1.65;
+  margin-top: 7px;
+  overflow-wrap: anywhere;
+  max-width: 93ch;
+}
+.doc-result mark {
+  color: inherit;
+  background: #ffeb9c;
+  border-radius: 0.18em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+[data-theme='dark'] .doc-result mark {
+  background: #6b5017;
+  color: #fff9cd;
+}
+.doc-source {
+  margin-top: 12px;
+}
+.doc-more {
+  text-align: center;
+  margin-top: 14px;
+}
+@media (max-width: 830px) {
+  #doc-search .discovery-field {
+    flex: 1 0 100%;
+  }
+  #doc-search .discovery-tools select {
+    flex: 1 1 0;
+    max-width: none;
+  }
+  .doc-result {
+    padding-block: 21px;
+  }
+}
+@media (max-width: 420px) {
+  #doc-search .discovery-tools .btn {
+    padding-inline: 16px;
+  }
+  .doc-meta {
+    font-size: 13px;
+  }
+  .doc-meta > :not(:first-child)::before {
+    margin: 0 7px;
+  }
+}
+@media (prefers-contrast: more) {
+  .doc-result mark {
+    text-decoration: underline;
+    color: #111;
+    background: #ffee7a;
+  }
+}

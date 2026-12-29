@@ -1,0 +1,91 @@
+---
+import Icon from './Icon.astro'
+import { projectUrl, site } from '../lib/paths.ts'
+import { projects } from '../lib/data.ts'
+import '../styles/discovery.css'
+import '../styles/search.css'
+---
+
+<section id="doc-search" aria-label="查询文档">
+  <form class="discovery-tools js-only" role="search" aria-label="文档搜索" action={site('docs/')}>
+    <label class="control discovery-field">
+      <span class="sr-only">搜索文档</span>
+      <Icon name="search" size={20} />
+      <input
+        type="search"
+        name="q"
+        placeholder="搜索文档、使用说明和版本更新"
+        maxlength="160"
+        autocomplete="off"
+      />
+    </label>
+    <select name="project" aria-label="按项目筛选" class="control">
+      <option value="">全部项目</option>
+    </select>
+    <select name="version" aria-label="按版本筛选" class="control">
+      <option value="">全部版本</option>
+    </select>
+    <button type="submit" class="btn">
+      搜索
+    </button>
+  </form>
+  <div class="doc-search-info js-only">
+    <p role="status" class="sub"></p>
+    <button type="reset" class="link" hidden>
+      清除筛选
+    </button>
+    <button type="button" class="link" data-retry hidden>
+      重新加载
+    </button>
+  </div>
+  <ol id="search-results" class="js-only" aria-label="搜索结果" aria-busy="true"></ol>
+  <div class="doc-more" hidden>
+    <button type="button" class="btn secondary">
+      显示更多
+    </button>
+  </div>
+  <template id="doc-result">
+    <li class="doc-result">
+      <div class="doc-meta sub">
+        <span data-project></span>
+        <span data-kind></span>
+        <span data-version></span>
+        <time hidden></time>
+        <span data-labels hidden></span>
+        <span data-fuzzy hidden>
+          近似匹配
+        </span>
+      </div>
+      <h2>
+        <a class="doc-title"></a>
+      </h2>
+      <p class="doc-snippet"></p>
+      <a class="doc-source link sub" rel="noopener noreferrer">
+        <span>查看来源</span>
+        <Icon name="arrow-up-right" size={15} />
+      </a>
+    </li>
+  </template>
+  <noscript>
+    <p class="notice">
+      浏览器需要启用 JavaScript 才能运行本地搜索。可从
+      <a class="link" href={site('projects/')}>
+        项目目录
+      </a>
+      直接阅读各项目的公开文档。
+    </p>
+    <ul>
+      {projects.map((p) => (
+        <li>
+          <a class="link" href={projectUrl(p) + (p.readme ? '#readme' : '')}>
+            {p.name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </noscript>
+</section>
+<script>
+  import { initSearch } from '../client/search.ts'
+  initSearch()
+</script>

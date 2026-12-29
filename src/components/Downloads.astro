@@ -1,0 +1,174 @@
+---
+import type { Project } from '../lib/model'
+import { type DownloadGroup, releaseInstructions, isPackage } from '../lib/releases'
+import { channelNames, date, unique } from '../lib/presentation'
+import { projectUrl, releaseUrl } from '../lib/paths'
+import Files from './Files.astro'
+import Logo from './Logo.astro'
+import Icon from './Icon.astro'
+interface Props {
+  p: Project
+  g: DownloadGroup
+  linked?: boolean
+}
+const { p, g, linked = true } = Astro.props
+const { release: r, platform, assets } = g
+const archs = unique(assets.filter(isPackage).flatMap((a) => (a.arch ? [a.arch] : [])))
+const archName = archs.map((x) => (x === 'x86_64' ? 'x64' : x)).join(' / ')
+const groupId = [p.slug, platform?.toLowerCase() || 'other', r.channel].join('-')
+const instructions = releaseInstructions(r, platform)
+---
+
+<article
+  class="download-set"
+  id={groupId}
+  data-row
+  data-project={p.slug}
+  data-platform={platform || ''}
+  data-channel={r.channel}
+  data-arch={JSON.stringify(archs)}
+>
+  <div class="package-head">
+    {linked && <Logo p={p} size={84} />}
+    <div class="package-title">
+      <h2 id={groupId + '-title'}>
+        {linked ? <a href={projectUrl(p)}>{p.name}</a> : (platform ?? '未标明平台')}
+      </h2>
+      <div class="flex">
+        <span class="muted">{[linked ? platform : null, archName, r.tag].filter(Boolean).join(' · ')}</span>
+        <span class:list={['badge', r.channel]}>{channelNames[r.channel]}</span>
+      </div>
+    </div>
+    <div class="notes">
+      <time datetime={r.publishedAt}>{date(r.publishedAt)}</time>
+      <a class="link" href={releaseUrl(p, r)}>
+        发行说明 <Icon name="arrow-up-right" size={18} />
+      </a>
+    </div>
+  </div>
+  {p.stale.length > 0 && <p class="notice">部分发布信息待刷新，下载前请核对 GitHub 原文。</p>}
+  <Files assets={assets} project={p.name} tag={r.tag} compact />
+  <details class="instructions" open={!linked}>
+    <summary>系统要求与安装{instructions.warnings.length > 0 ? ' · 含注意事项' : ''}</summary>
+    <dl>
+      <dt>系统要求</dt>
+      <dd>{instructions.requirements.join(' · ') || p.metadata.requirements?.join(' · ') || '暂无信息'}</dd>
+      <dt>安装方式</dt>
+      <dd>
+        {(instructions.installation.length ? instructions.installation : p.metadata.installation || []).join(
+          ' ',
+        ) || '暂无信息'}
+      </dd>
+      {instructions.warnings.length > 0 && (
+        <>
+          <dt>注意事项</dt>
+          <dd class="warning">{instructions.warnings.join(' ')}</dd>
+        </>
+      )}
+    </dl>
+    <a class="link" href={r.url}>
+      在 GitHub 核对原文 <Icon name="arrow-up-right" size={16} />
+    </a>
+  </details>
+</article>
+<style>
+  .download-set {
+    padding: 36px 0 40px;
+    border-bottom: 1px solid var(--line);
+  }
+  .download-set:first-of-type {
+    padding-top: 6px;
+  }
+  .package-head {
+    display: flex;
+    gap: clamp(14px, 2vw, 32px);
+    align-items: center;
+    margin-bottom: 24px;
+  }
+  .package-head h2 {
+    font-size: clamp(25px, 2.17vw, 34px);
+    margin-bottom: 6px;
+    letter-spacing: -0.04em;
+  }
+  .package-head h2 a:hover {
+    text-decoration: underline;
+  }
+  .package-title {
+    flex: 1;
+    min-width: 0;
+  }
+  .package-title .muted,
+  .notes {
+    font-size: clamp(16px, 1.22vw, 19px);
+  }
+  .package-title .flex {
+    gap: 6px 14px;
+  }
+  .package-title .badge {
+    font-size: 15px;
+  }
+  .notes {
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 2.5vw, 38px);
+  }
+  .notes time {
+    color: var(--muted);
+  }
+  .instructions {
+    margin-top: 13px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .instructions summary {
+    font-weight: 470;
+    width: fit-content;
+  }
+  .instructions dl {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 10px;
+    padding: 15px 0;
+  }
+  .instructions dt {
+    font-weight: 580;
+    color: var(--ink);
+  }
+  .warning {
+    color: var(--warn);
+  }
+  .download-set .notice {
+    margin-bottom: 14px;
+  }
+  @media (max-width: 760px) {
+    .package-head {
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-bottom: 18px;
+    }
+    .package-head :global(.app-logo) {
+      width: 54px;
+    }
+    .notes {
+      width: 100%;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+    .download-set {
+      padding: 28px 0;
+    }
+    .package-title .muted,
+    .package-title .badge {
+      font-size: 14px;
+    }
+    .package-head h2 {
+      font-size: 23px;
+    }
+    .instructions dl {
+      display: block;
+    }
+    .instructions dt {
+      margin-top: 8px;
+    }
+  }
+</style>

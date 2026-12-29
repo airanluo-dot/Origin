@@ -1,0 +1,318 @@
+---
+import type { Project } from '../lib/model'
+import { localMedia, mediaKey, heritage } from '../lib/presentation'
+import { site } from '../lib/paths'
+import Cover from './Cover.astro'
+import Icon from './Icon.astro'
+interface Props {
+  p: Project
+}
+const { p } = Astro.props
+const shots = p.metadata.screenshots ?? []
+const cover = p.metadata.cover ? localMedia(p.metadata.cover) : undefined
+const key = mediaKey(p)
+const original = heritage(p)
+const shotKey = (image: string, index: number) =>
+  key && image.startsWith(site('native/' + key + '-'))
+    ? image
+        .split('/')
+        .at(-1)!
+        .slice(key.length + 1)
+        .split('.')[0]
+    : String(index + 1)
+---
+
+<section class:list={['gallery', key]} id="preview" aria-labelledby="preview-title" data-gallery>
+  <h2 class="sr-only" id="preview-title">
+    界面预览
+  </h2>
+  {shots.length ? (
+    <div class="stage">
+      {cover && (
+        <img
+          class="backdrop"
+          src={cover}
+          loading="lazy"
+          alt=""
+          decoding="async"
+          referrerpolicy="no-referrer"
+        />
+      )}
+      {shots.length > 1 && (
+        <div class="chooser js-only" role="group" aria-label="切换截图">
+          {shots.map((s, i) => (
+            <button type="button" data-pick={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+              {s.title}
+            </button>
+          ))}
+        </div>
+      )}
+      <div class="slides" aria-live="polite">
+        {shots.map((s, i) => {
+          const src = localMedia(s.url)
+          const variants =
+            src.startsWith(site('native/')) && src.endsWith('.webp')
+              ? src.replace('.webp', '-600.webp') + ' 600w, ' + src + ' 1400w'
+              : undefined
+          return (
+            <figure id={'shot-' + shotKey(src, i)} class="shot" data-shot hidden={i !== 0}>
+              <a href={src} data-enlarge aria-label={'放大查看' + s.title}>
+                <img
+                  src={src}
+                  alt={p.name + ' · ' + s.title}
+                  srcset={variants}
+                  sizes="(max-width:680px) 95vw, 880px"
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                />
+                <span class="expand">
+                  <Icon name="expand" size={18} />
+                </span>
+              </a>
+              <figcaption>
+                {s.title}
+                {original && src.startsWith(site()) ? ' · 原站素材，' + original.contentVerifiedOn : ''}
+                {src.includes('/native/') && ' · 示例资料'}
+              </figcaption>
+            </figure>
+          )
+        })}
+      </div>
+      <dialog class="zoom">
+        <button class="close" aria-label="关闭大图">
+          <Icon name="x" />
+        </button>
+        <div data-image></div>
+      </dialog>
+      <noscript>
+        {shots.map((s) => (
+          <a class="link" href={localMedia(s.url)}>
+            {s.title}
+          </a>
+        ))}
+      </noscript>
+    </div>
+  ) : cover ? (
+    <figure class="poster">
+      <div>
+        <Cover p={p} featured eager />
+      </div>
+      <figcaption>宣传图 · 暂无界面截图</figcaption>
+    </figure>
+  ) : (
+    <p class="empty copy">暂无公开宣传图或界面截图。</p>
+  )}
+</section>
+<script>
+  for (const gallery of document.querySelectorAll<HTMLElement>('[data-gallery]')) {
+    const buttons = Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-pick]'))
+    const figures = Array.from(gallery.querySelectorAll<HTMLElement>('[data-shot]'))
+    function select(index: number) {
+      figures.forEach((el, i) => (el.hidden = i !== index))
+      buttons.forEach((el, i) => el.setAttribute('aria-pressed', String(i === index)))
+    }
+    function restore() {
+      const i = figures.findIndex((f) => f.id === location.hash.slice(1))
+      if (i >= 0) {
+        select(i)
+        gallery.scrollIntoView({ block: 'start' })
+      }
+    }
+    restore()
+    addEventListener('hashchange', restore)
+    buttons.forEach((b, i) => {
+      b.addEventListener('click', () => select(i))
+      b.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
+        e.preventDefault()
+        const next = (i + (e.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length
+        select(next)
+        buttons[next].focus()
+      })
+    })
+    const dialog = gallery.querySelector<HTMLDialogElement>('dialog')
+    if (!dialog?.showModal) continue
+    for (const link of gallery.querySelectorAll<HTMLAnchorElement>('[data-enlarge]')) {
+      link.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return
+        e.preventDefault()
+        const image = new Image()
+        image.alt = link.querySelector('img')?.alt ?? '项目截图'
+        image.referrerPolicy = 'no-referrer'
+        image.src = link.href
+        dialog.querySelector('[data-image]')?.replaceChildren(image)
+        dialog.showModal()
+      })
+    }
+    dialog.addEventListener('click', () => dialog.close())
+  }
+</script>
+<style>
+  .gallery {
+    margin: 10px auto 0;
+    max-width: 1520px;
+  }
+  .stage {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 15px 0 0;
+  }
+  .backdrop {
+    position: absolute;
+    z-index: -1;
+    inset: -5% 0 auto;
+    width: 100%;
+    height: 105%;
+    object-fit: cover;
+    opacity: 0.64;
+    mask-image: radial-gradient(ellipse 55% 50% at center, #000 25%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 55% 50% at center, #000 25%, transparent 100%);
+  }
+  .chooser {
+    display: flex;
+    width: max-content;
+    max-width: 95%;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 4px;
+    border-radius: 32px;
+    gap: 4px;
+    background: color-mix(in srgb, var(--bg) 68%, transparent);
+    box-shadow: 0 5px 28px #0001;
+    backdrop-filter: blur(10px);
+    margin-bottom: 20px;
+  }
+  .chooser button {
+    padding: 8px clamp(10px, 1.65vw, 26px);
+    font-size: 15px;
+    font-weight: 550;
+    min-height: 38px;
+    border-radius: 28px;
+  }
+  .chooser button[aria-pressed='true'] {
+    background: var(--bg);
+    box-shadow: 0 2px 12px #1e4a912e;
+  }
+  .chooser button:hover {
+    color: var(--blue);
+  }
+  .slides {
+    width: min(65%, 850px);
+  }
+  .shot a {
+    display: block;
+    position: relative;
+    border-radius: 16px;
+    cursor: zoom-in;
+  }
+  .shot img {
+    border-radius: 1.73% / 2.7%;
+    width: 100%;
+    max-height: 650px;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 26px #09183025);
+    margin: 0 auto;
+  }
+  .novaclip .shot img,
+  .bonfire .shot img {
+    border-radius: 14px;
+  }
+  .expand,
+  .close {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #111a;
+    color: white;
+    backdrop-filter: blur(12px);
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+  }
+  .close {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+  }
+  figcaption {
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+    margin-top: 24px;
+  }
+  .zoom {
+    width: 96vw;
+    max-width: 96vw;
+    max-height: 96vh;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+  }
+  .zoom::backdrop {
+    background: #070913e8;
+    backdrop-filter: blur(12px);
+  }
+  .zoom :global(img) {
+    max-height: 91vh;
+    max-width: 100%;
+    margin: auto;
+    cursor: zoom-out;
+    border-radius: 10px;
+  }
+  .poster {
+    width: min(88%, 935px);
+    margin: auto;
+    padding-top: 20px;
+  }
+  .poster > div {
+    aspect-ratio: 2.15;
+    overflow: hidden;
+    border-radius: 24px;
+  }
+  @media (max-width: 960px) {
+    .slides {
+      width: 84%;
+    }
+  }
+  @media (max-width: 700px) {
+    .slides,
+    .poster {
+      width: calc(100% - 32px);
+    }
+    .chooser {
+      border-radius: 17px;
+      margin-bottom: 15px;
+    }
+    .chooser button {
+      font-size: 13px;
+      min-height: 35px;
+      padding: 6px 10px;
+    }
+    .expand {
+      width: 33px;
+      height: 33px;
+      right: 8px;
+      bottom: 8px;
+    }
+    .stage {
+      padding-top: 6px;
+    }
+    figcaption {
+      font-size: 13px;
+      margin: 17px 8px 0;
+    }
+    .backdrop {
+      opacity: 0.45;
+    }
+    .poster > div {
+      border-radius: 17px;
+    }
+  }
+</style>

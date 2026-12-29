@@ -1,0 +1,56 @@
+{
+  "name": "origin-publisher",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.6.0"
+  },
+  "scripts": {
+    "dev": "npm run generate && astro dev",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "typecheck": "astro check",
+    "build": "npm run generate && astro build && npm run validate",
+    "preview": "node scripts/serve.mjs",
+    "sync": "node --use-env-proxy --import tsx scripts/sync.ts",
+    "generate": "node --use-env-proxy --import tsx scripts/prepare.ts",
+    "check": "astro check",
+    "validate": "node --import tsx scripts/validate.ts",
+    "lifecycle": "node --import tsx scripts/lifecycle.ts",
+    "e2e": "playwright test --project=chromium",
+    "fixture": "node --import tsx scripts/fixture.ts"
+  },
+  "dependencies": {
+    "@astrojs/check": "0.9.12",
+    "@fontsource-variable/inter": "6.0.1",
+    "@primer/octicons": "19.44.0",
+    "astro": "7.5.4",
+    "fast-xml-parser": "5.12.2",
+    "fast-xml-validator": "1.4.4",
+    "github-slugger": "2.0.0",
+    "lucide-static": "1.96.0",
+    "markdown-it": "15.2.2",
+    "parse5": "8.1.1",
+    "sanitize-html": "2.19.0",
+    "semver": "7.8.6",
+    "sharp": "0.35.6",
+    "smol-toml": "1.9.1",
+    "tsx": "4.23.18",
+    "typescript": "5.9.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/markdown-it": "14.2.0",
+    "@types/node": "24.19.5",
+    "@types/sanitize-html": "2.16.2",
+    "@types/semver": "7.8.0",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2"
+  },
+  "overrides": {
+    "css-what": "8.1.0",
+    "domutils": "4.1.2"
+  }
+}

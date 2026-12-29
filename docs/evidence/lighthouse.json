@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "kind": "local compressed static preview",
+  "runs": [
+    {
+      "type": "mobile",
+      "run": 1,
+      "lighthouse": "13.9.1",
+      "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "at": "2026-12-29T17:43:56.672Z",
+      "scores": {
+        "performance": 91,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 923.3094000000001,
+        "largest-contentful-paint": 1298.3094,
+        "total-blocking-time": 365.84529999999995,
+        "speed-index": 1165.8675079132108,
+        "cumulative-layout-shift": 0,
+        "total-byte-weight": 286881
+      }
+    },
+    {
+      "type": "mobile",
+      "run": 2,
+      "lighthouse": "13.9.1",
+      "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "at": "2026-12-29T17:44:07.369Z",
+      "scores": {
+        "performance": 87,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 913.1800000000001,
+        "largest-contentful-paint": 1288.1799999999998,
+        "total-blocking-time": 521.4100000000001,
+        "speed-index": 1351.8889843322613,
+        "cumulative-layout-shift": 0,
+        "total-byte-weight": 269400
+      }
+    },
+    {
+      "type": "mobile",
+      "run": 3,
+      "lighthouse": "13.9.1",
+      "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "at": "2026-12-29T17:44:19.056Z",
+      "scores": {
+        "performance": 95,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 915.8324,
+        "largest-contentful-paint": 1290.8324000000002,
+        "total-blocking-time": 252.5838,
+        "speed-index": 1138.919686505603,
+        "cumulative-layout-shift": 0,
+        "total-byte-weight": 286881
+      }
+    },
+    {
+      "type": "desktop",
+      "run": 1,
+      "lighthouse": "13.9.1",
+      "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "at": "2026-12-29T17:44:30.716Z",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 274.83779999999996,
+        "largest-contentful-paint": 439.5944999999999,
+        "total-blocking-time": 0,
+        "speed-index": 537.3729815939109,
+        "cumulative-layout-shift": 0,
+        "total-byte-weight": 244225
+      }
+    },
+    {
+      "type": "desktop",
+      "run": 2,
+      "lighthouse": "13.9.1",
+      "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "at": "2026-12-29T17:44:44.391Z",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 253.44619999999998,
+        "largest-contentful-paint": 413.4462,
+        "total-blocking-time": 0,
+        "speed-index": 394.64281410485523,
+        "cumulative-layout-shift": 0,
+        "total-byte-weight": 244225
+      }
+    },
+    {
+      "type": "desktop",
+      "run": 3,
+      "lighthouse": "13.9.1",
+      "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "at": "2026-12-29T17:44:56.043Z",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 281.95465,
+        "largest-contentful-paint": 411.90930000000003,
+        "total-blocking-time": 0,
+        "speed-index": 421.71200541848737,
+        "cumulative-layout-shift": 0,
+        "total-byte-weight": 244225
+      }
+    }
+  ]
+}

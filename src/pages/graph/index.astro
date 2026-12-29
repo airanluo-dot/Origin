@@ -1,0 +1,25 @@
+---
+import Site from '../../layouts/Site.astro'
+import Graph from '../../components/Graph.astro'
+---
+
+<Site title="项目图谱" description="通过平台、语言、公共依赖、文档与项目链接探索真实的项目关联。">
+  <section class="wide graph-page">
+    <div class="page-head">
+      <h1>项目图谱</h1>
+    </div>
+    <Graph />
+  </section>
+</Site>
+<style>
+  .graph-page {
+    max-width: 1360px;
+  }
+  .graph-page .page-head {
+    margin-top: clamp(28px, 3.1vw, 58px);
+    margin-bottom: 28px;
+  }
+  .graph-page h1 {
+    font-size: clamp(36px, 3.53vw, 54px);
+  }
+</style>

@@ -1,0 +1,136 @@
+---
+import type { Project } from '../lib/model'
+import { projectUrl } from '../lib/paths'
+import { status, summary, kinds, channelNames } from '../lib/presentation'
+import { latest } from '../lib/releases'
+import Cover from './Cover.astro'
+import Icon from './Icon.astro'
+interface Props {
+  items: Project[]
+  home?: boolean
+}
+const { items, home = false } = Astro.props
+---
+
+<div class="catalog">
+  {items.map((p, i) => {
+    const release = latest(p, 'stable') ?? latest(p, 'preview')
+    return (
+      <a
+        class="product-tile"
+        href={projectUrl(p)}
+        data-row
+        data-platform={JSON.stringify(p.platforms)}
+        data-kind={JSON.stringify(kinds(p))}
+        data-state={status(p)}
+        data-project={p.slug}
+        data-language={JSON.stringify(p.languages)}
+        data-text={[p.name, summary(p), p.description, ...p.topics, ...p.aliases, ...p.platforms].join(' ')}
+      >
+        <div class="tile-art">
+          <Cover p={p} eager={!home && i === 0} />
+        </div>
+        <div class="caption">
+          <div class="tile-name">
+            {home ? <h3>{p.name}</h3> : <h2>{p.name}</h2>}
+            {!home && <Icon name="arrow-up-right" size={20} />}
+          </div>
+          <p>{summary(p)}</p>
+          {!home && (
+            <div class="tile-facts">
+              <span>
+                {[...p.platforms, ...kinds(p).filter((s) => s !== '自有项目')].join(' · ') || '平台暂无信息'}
+              </span>
+              <span>
+                {p.archived
+                  ? '已归档'
+                  : release
+                    ? channelNames[release.channel] + ' ' + release.tag
+                    : status(p)}
+              </span>
+            </div>
+          )}
+          {!!p.stale.length && <span class="badge warning">部分资料待刷新</span>}
+        </div>
+      </a>
+    )
+  })}
+</div>
+<style>
+  .catalog {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(36px, 4vw, 64px) clamp(15px, 1.4vw, 24px);
+  }
+  .tile-art {
+    aspect-ratio: 2/1;
+    overflow: hidden;
+    border-radius: clamp(16px, 1.6vw, 25px);
+  }
+  .tile-art :global(.artwork) {
+    transition: transform 0.55s cubic-bezier(0.2, 0.65, 0.3, 1);
+  }
+  .product-tile:hover .tile-art :global(.artwork),
+  .product-tile:focus-visible .tile-art :global(.artwork) {
+    transform: scale(1.038);
+  }
+  .product-tile {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    border-radius: 18px;
+  }
+  .caption {
+    margin: 16px 6px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    flex: 1;
+  }
+  .caption h2,
+  .caption h3 {
+    font-size: clamp(23px, 1.9vw, 30px);
+    letter-spacing: -0.038em;
+    line-height: 1.2;
+    font-weight: 720;
+  }
+  .caption p {
+    font-size: clamp(16px, 1.18vw, 19px);
+    line-height: 1.55;
+  }
+  .tile-name,
+  .tile-facts {
+    display: flex;
+    width: 100%;
+    gap: 6px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .tile-facts {
+    color: var(--muted);
+    padding-top: 9px;
+    margin-top: auto;
+    font-size: 14px;
+    flex-wrap: wrap;
+    align-items: baseline;
+  }
+  @media (max-width: 965px) {
+    .catalog {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 650px) {
+    .catalog {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 30px;
+    }
+    .caption {
+      margin: 13px 4px 0;
+      gap: 4px;
+    }
+    .tile-art {
+      border-radius: 18px;
+    }
+  }
+</style>

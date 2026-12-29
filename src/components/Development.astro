@@ -1,0 +1,168 @@
+---
+import type { Project } from '../lib/model'
+import { activity, date } from '../lib/presentation'
+import { latest } from '../lib/releases'
+import Icon from './Icon.astro'
+import Artifacts from './Artifacts.astro'
+import { SELF_ID, site } from '../lib/paths'
+interface Props {
+  p: Project
+}
+const { p } = Astro.props
+const recent = activity(p)
+const stable = latest(p, 'stable')
+const success = p.lastSuccess
+const results: Record<string, string> = {
+  success: '成功',
+  failure: '失败',
+  cancelled: '已取消',
+  skipped: '已跳过',
+  timed_out: '已超时',
+  neutral: '中立',
+  action_required: '需要操作',
+}
+---
+
+<section id="changes" class="product-section">
+  <div class="section-heading">
+    <h2>开发动态</h2>
+    <a class="more" href={site('updates/?project=' + p.slug)}>
+      全部动态
+      <Icon name="chevron-right" />
+    </a>
+  </div>
+  <dl class="facts">
+    <dt>最近开发活动</dt>
+    <dd>
+      {recent ? (
+        <a class="link" href={recent.url}>
+          {date(recent.date, true)} · {recent.branch} <Icon name="arrow-up-right" size={16} />
+        </a>
+      ) : (
+        '暂无记录'
+      )}
+    </dd>
+    <dt>最近正式发行</dt>
+    <dd>
+      {stable ? (
+        <a class="link" href={stable.url}>
+          {date(stable.publishedAt, true)} · {stable.tag} <Icon name="arrow-up-right" size={16} />
+        </a>
+      ) : (
+        '暂无正式版'
+      )}
+    </dd>
+    <dt>最近成功构建</dt>
+    <dd>
+      {success ? (
+        <a class="link" href={success.url}>
+          {date(success.date, true)} · {success.name} · {success.branch}{' '}
+          <Icon name="arrow-up-right" size={16} />
+        </a>
+      ) : p.id === SELF_ID ? (
+        <a class="link" href={site('status/')}>
+          查看 Origin 系统状态
+        </a>
+      ) : (
+        '暂无可核实记录'
+      )}
+    </dd>
+    {p.latestRun && p.latestRun.id !== success?.id && (
+      <>
+        <dt>最近构建结果</dt>
+        <dd>
+          <a class="link" href={p.latestRun.url}>
+            {date(p.latestRun.date, true)} · {p.latestRun.name} ·{' '}
+            {p.latestRun.conclusion ? results[p.latestRun.conclusion] || p.latestRun.conclusion : '尚未完成'}
+            <Icon name="arrow-up-right" size={16} />
+          </a>
+        </dd>
+      </>
+    )}
+  </dl>
+  {!!p.pulls.length && (
+    <div class="evidence">
+      <h3>公开拉取请求</h3>
+      {p.pulls.map((pr) => (
+        <a href={pr.url}>
+          <span class:list={['badge', { warning: pr.draft }]}>{pr.draft ? '草稿 PR' : '开放 PR'}</span>
+          <span>
+            #{pr.number} · {pr.title}
+          </span>
+          <time datetime={pr.updatedAt}>{date(pr.updatedAt)}</time>
+          <Icon name="arrow-up-right" size={16} />
+        </a>
+      ))}
+    </div>
+  )}
+  {!!(p.commits.length || p.branches.length) && (
+    <div class="evidence">
+      <h3>分支与提交</h3>
+      {[...p.branches, ...p.commits]
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .map((c) => (
+          <a href={c.url}>
+            <span class="badge">{c.branch === p.defaultBranch ? '默认分支' : '开发分支'}</span>
+            <span>
+              {c.title || c.sha.slice(0, 8)}
+              <small class="muted">
+                {c.branch} · {c.sha.slice(0, 8)}
+              </small>
+            </span>
+            <time datetime={c.date}>{date(c.date)}</time>
+            <Icon name="arrow-up-right" size={16} />
+          </a>
+        ))}
+    </div>
+  )}
+  {p.id !== SELF_ID && (
+    <details class="fold">
+      <summary>临时 CI 测试产物</summary>
+      <Artifacts p={p} />
+    </details>
+  )}
+</section>
+<style>
+  .evidence {
+    margin-top: 38px;
+  }
+  .evidence h3 {
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
+  .evidence > a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid var(--line);
+    padding: 17px 0;
+  }
+  .evidence > a span:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+  }
+  .evidence > a:hover span:nth-child(2) {
+    color: var(--blue);
+  }
+  .evidence small {
+    display: block;
+    margin-top: 4px;
+  }
+  .evidence time {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  @media (max-width: 660px) {
+    .evidence > a {
+      gap: 8px 10px;
+      flex-wrap: wrap;
+    }
+    .evidence > a span:nth-child(2) {
+      order: 4;
+      flex-basis: 100%;
+    }
+    .evidence time {
+      margin-left: auto;
+    }
+  }
+</style>

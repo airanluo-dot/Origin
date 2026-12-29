@@ -1,0 +1,47 @@
+---
+import Site from '../../layouts/Site.astro'
+import Filters from '../../components/Filters.astro'
+import Icon from '../../components/Icon.astro'
+import Timeline from '../../components/Timeline.astro'
+import { projects } from '../../lib/data'
+import { timeline, eventLabels } from '../../lib/presentation'
+import { site } from '../../lib/paths'
+const events = timeline(projects)
+const fields = [
+  { name: 'project', title: '全部项目', options: projects.map((p) => ({ value: p.slug, label: p.name })) },
+  {
+    name: 'channel',
+    title: '全部动态',
+    options: Object.entries(eventLabels).map(([value, label]) => ({ value, label })),
+  },
+]
+---
+
+<Site title="开发动态" description="查看各项目最新发布、文档更新、分支提交、构建与公开拉取请求。">
+  <div class="copy">
+    <div class="page-head">
+      <h1>开发动态</h1>
+      <a class="more" href={site('rss.xml')}>
+        <Icon name="rss" size={19} /> 订阅 RSS
+      </a>
+    </div>
+    <div class="flex choices">
+      <a class="link" href={site('releases/')}>
+        版本与更新日志 <Icon name="chevron-right" size={16} />
+      </a>
+      <a class="link" href={site('builds/')}>
+        CI 测试产物 <Icon name="chevron-right" size={16} />
+      </a>
+    </div>
+    <Filters fields={fields} noun="条动态" />
+    <section id="releases" aria-label="最新开发记录">
+      <Timeline items={events} />
+    </section>
+  </div>
+</Site>
+<style>
+  .choices {
+    margin-bottom: 22px;
+    gap: 20px;
+  }
+</style>

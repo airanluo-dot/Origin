@@ -1,0 +1,18 @@
+---
+import Site from '../../layouts/Site.astro'
+import Search from '../../components/Search.astro'
+---
+
+<Site title="文档与搜索" description="在浏览器中检索项目、README、公开文档与各版本发布说明。">
+  <section class="page docs-page">
+    <div class="page-head">
+      <h1>文档与搜索</h1>
+    </div>
+    <Search />
+  </section>
+</Site>
+<style>
+  .docs-page {
+    max-width: 1120px;
+  }
+</style>

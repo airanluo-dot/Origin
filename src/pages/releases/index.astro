@@ -1,0 +1,111 @@
+---
+import Site from '../../layouts/Site.astro'
+import Filters from '../../components/Filters.astro'
+import Icon from '../../components/Icon.astro'
+import Timeline from '../../components/Timeline.astro'
+import { projects, allPlatforms } from '../../lib/data'
+import { timeline, channelNames, status, usableWebsite } from '../../lib/presentation'
+import { projectUrl, site } from '../../lib/paths'
+import { tagOnly } from '../../lib/releases'
+const items = timeline(projects).filter((e) => e.release)
+const channels = Object.entries(channelNames).map(([value, label]) => ({ value, label }))
+const fields = [
+  { name: 'project', title: '全部项目', options: projects.map((p) => ({ value: p.slug, label: p.name })) },
+  { name: 'platform', title: '全部平台', options: allPlatforms },
+  {
+    name: 'channel',
+    title: '全部通道',
+    options: [...channels, { value: 'tag', label: '仅标签' }, { value: 'unreleased', label: '尚无发行' }],
+  },
+]
+const tags = projects.flatMap((p) => tagOnly(p).map((t) => ({ p, t })))
+const unreleased = projects.filter((p) => !p.releases.length)
+---
+
+<Site title="版本中心" description="按项目与平台查找正式版、预发行版、历史发布、开发构建、组件和独立标签。">
+  <div class="page">
+    <div class="page-head">
+      <h1>版本中心</h1>
+      <a class="more" href={site('downloads/')}>
+        下载中心
+        <Icon name="chevron-right" />
+      </a>
+    </div>
+    <nav class="flex switch" aria-label="版本栏目">
+      <a href="#releases" class="btn small">
+        版本历史
+      </a>
+      {tags.length > 0 && (
+        <a href="#tags" class="btn small secondary">
+          仅标签
+        </a>
+      )}
+      <a href={site('builds/')} class="btn small secondary">
+        CI 测试产物
+        <Icon name="chevron-right" size={16} />
+      </a>
+    </nav>
+    <Filters fields={fields} noun="条记录" />
+    <section id="releases" aria-label="版本历史" data-results-group>
+      <Timeline items={items} />
+    </section>
+    {tags.length > 0 && (
+      <section class="section" id="tags" data-results-group>
+        <div class="section-heading">
+          <h2>仅有 Git 标签</h2>
+        </div>
+        <p class="muted">以下提交有标签，未关联公开 Release。</p>
+        {tags.map(({ p, t }) => (
+          <div
+            class="row flex between"
+            data-row
+            data-project={p.slug}
+            data-platform={JSON.stringify(p.platforms)}
+            data-channel="tag"
+          >
+            <a href={projectUrl(p)}>{p.name}</a>
+            <a class="link" href={t.url}>
+              {t.name}
+              <Icon name="arrow-up-right" size={16} />
+            </a>
+            <code>{t.sha.slice(0, 8)}</code>
+          </div>
+        ))}
+      </section>
+    )}
+    {unreleased.length > 0 && (
+      <section class="section" data-results-group>
+        <div class="section-heading">
+          <h2>尚无公开发行</h2>
+        </div>
+        {unreleased.map((p) => (
+          <div
+            class="row flex between"
+            data-row
+            data-project={p.slug}
+            data-platform={JSON.stringify(p.platforms)}
+            data-channel="unreleased"
+          >
+            <a href={projectUrl(p)}>{p.name}</a>
+            <a class="link" href={usableWebsite(p) ?? projectUrl(p) + '#changes'}>
+              {status(p)}
+              <Icon name="arrow-up-right" size={15} />
+            </a>
+          </div>
+        ))}
+      </section>
+    )}
+  </div>
+</Site>
+<style>
+  .switch {
+    margin-bottom: 26px;
+  }
+  .row {
+    padding-block: 22px;
+    border-bottom: 1px solid var(--line);
+  }
+  .row a:first-child {
+    font-weight: 620;
+  }
+</style>

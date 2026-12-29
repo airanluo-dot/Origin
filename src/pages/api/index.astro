@@ -1,0 +1,74 @@
+---
+import Site from '../../layouts/Site.astro'
+import Icon from '../../components/Icon.astro'
+import { site, SOURCE } from '../../lib/paths'
+const entries = [
+  ['项目目录', 'api/v2/projects.json'],
+  ['发布时间线', 'api/v2/releases.json'],
+  ['当前下载', 'api/v2/downloads.json'],
+  ['开发动态', 'api/v2/activity.json'],
+  ['项目关系', 'api/v2/graph.json'],
+  ['全文检索索引', 'api/v2/search.json'],
+  ['数据快照状态', 'api/v2/status.json'],
+  ['可选项目元数据格式', 'api/v2/origin.schema.json'],
+  ['兼容旧版的项目目录', 'api/v1/projects.json'],
+  ['RSS 2.0', 'rss.xml'],
+  ['Atom 1.0', 'atom.xml'],
+  ['JSON Feed 1.1', 'feed.json'],
+  ['站点地图', 'sitemap.xml'],
+]
+---
+
+<Site title="开放数据与订阅">
+  <section class="copy">
+    <div class="page-head">
+      <h1>开放数据与订阅</h1>
+    </div>
+    <p class="lead">
+      静态接口无需登录。项目目录中的 <code>api</code> 字段指向单个项目的版本、文件、文档和开发记录。
+    </p>
+    <div class="section">
+      {entries.map(([name, path]) => (
+        <a href={site(path)}>
+          <strong>{name}</strong>
+          <code>{path}</code>
+          <Icon name="arrow-up-right" size={18} />
+        </a>
+      ))}
+    </div>
+    <a class="link" href={SOURCE + '/blob/main/docs/api.md'}>
+      查看数据协议 <Icon name="arrow-up-right" size={17} />
+    </a>
+  </section>
+</Site>
+<style>
+  .section {
+    margin-block: 40px;
+  }
+  .section a {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+  }
+  .section a code {
+    margin-left: auto;
+    color: var(--muted);
+  }
+  .section a:hover {
+    color: var(--blue);
+  }
+  @media (max-width: 600px) {
+    .section a {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+    }
+    .section a code {
+      grid-row: 2;
+      grid-column: 1;
+      margin: 0;
+    }
+  }
+</style>

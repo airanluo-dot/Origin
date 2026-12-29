@@ -1,0 +1,65 @@
+---
+import Site from '../../layouts/Site.astro'
+import Filters from '../../components/Filters.astro'
+import Icon from '../../components/Icon.astro'
+import Artifacts from '../../components/Artifacts.astro'
+import { projects } from '../../lib/data'
+import { site, projectUrl } from '../../lib/paths'
+import { date } from '../../lib/presentation'
+const fields = [
+  { name: 'project', title: '全部项目', options: projects.map((p) => ({ value: p.slug, label: p.name })) },
+]
+---
+
+<Site title="CI 测试产物" section="releases">
+  <div class="copy">
+    <div class="page-head">
+      <h1>CI 测试产物</h1>
+      <a class="more" href={site('releases/')}>
+        版本中心
+        <Icon name="chevron-right" />
+      </a>
+    </div>
+    <p class="lead">
+      这些文件来自工作流，可能含测试报告、截图或未发布的软件。正式安装包请到
+      <a class="link" href={site('downloads/')}>
+        下载中心
+      </a>
+      获取。
+    </p>
+    <Filters fields={fields} noun="个项目" />
+    {projects.map((p) => (
+      <article data-row data-project={p.slug} class="build">
+        <h2>
+          <a href={projectUrl(p)}>{p.name}</a>
+        </h2>
+        <p>
+          上次成功构建{' '}
+          {p.lastSuccess ? (
+            <a class="link" href={p.lastSuccess.url}>
+              {p.lastSuccess.name} · {date(p.lastSuccess.date, true)}
+              <Icon name="arrow-up-right" size={16} />
+            </a>
+          ) : (
+            '暂无可核实记录'
+          )}
+        </p>
+        <Artifacts p={p} limit={12} />
+      </article>
+    ))}
+  </div>
+</Site>
+<style>
+  .lead {
+    margin-bottom: 32px;
+  }
+  .build {
+    margin-bottom: 60px;
+  }
+  .build h2 {
+    margin-bottom: 16px;
+  }
+  .build > p {
+    margin-bottom: 12px;
+  }
+</style>

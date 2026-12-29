@@ -1,0 +1,30 @@
+---
+import { projects } from '../../lib/data'
+import Site from '../../layouts/Site.astro'
+import Redirect from '../../components/Redirect.astro'
+import Product from '../../components/Product.astro'
+import { mediaKey, summary } from '../../lib/presentation'
+import { projectUrl } from '../../lib/paths'
+export function getStaticPaths() {
+  return projects.flatMap((p) =>
+    [p.slug, ...p.aliases].map((slug) => ({
+      params: { slug },
+      props: { p, redirect: slug !== p.slug },
+    })),
+  )
+}
+const { p, redirect } = Astro.props
+const key = mediaKey(p)
+---
+
+{redirect ? (
+  <Redirect to={projectUrl(p)} name={p.name} />
+) : (
+  <Site
+    title={p.name}
+    description={summary(p) + ' · ' + (p.metadata.introduction || p.description || '版本、文档与开发动态')}
+    og={key ? 'og/' + key + '.jpg' : undefined}
+  >
+    <Product p={p} />
+  </Site>
+)}

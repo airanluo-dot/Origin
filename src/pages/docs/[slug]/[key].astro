@@ -1,0 +1,70 @@
+---
+import Site from '../../../layouts/Site.astro'
+import Redirect from '../../../components/Redirect.astro'
+import Prose from '../../../components/Prose.astro'
+import Icon from '../../../components/Icon.astro'
+import { projects } from '../../../lib/data'
+import { docUrl, site, projectUrl } from '../../../lib/paths'
+import { date, plainText, mediaKey } from '../../../lib/presentation'
+import { headings } from '../../../lib/headings'
+import '../../../styles/article.css'
+export function getStaticPaths() {
+  return projects.flatMap((p) =>
+    p.docs.flatMap((d) =>
+      [p.slug, ...p.aliases].map((slug) => ({
+        params: { slug, key: d.key },
+        props: { p, d, redirect: slug !== p.slug },
+      })),
+    ),
+  )
+}
+const { p, d, redirect } = Astro.props
+const toc = headings(d.markdown).filter((h) => h.level <= 3)
+const key = mediaKey(p)
+---
+
+{redirect ? (
+  <Redirect to={docUrl(p, d)} name={p.name} />
+) : (
+  <Site
+    article
+    title={d.title + ' · ' + p.name}
+    description={plainText(d.markdown, 150) || d.title}
+    og={key ? 'og/' + key + '.jpg' : undefined}
+  >
+    <article class="copy article-page">
+      <div class="path flex">
+        <a href={site('docs/?project=' + p.slug)}>文档</a>
+        <Icon name="chevron-right" size={15} />
+        <a href={projectUrl(p)}>{p.name}</a>
+        <Icon name="chevron-right" size={15} />
+        <span>{p.defaultBranch}</span>
+      </div>
+      <h1>{d.title}</h1>
+      <div class="byline flex">
+        <span>{d.path}</span>
+        {d.changedAt && <a href={d.changeUrl ?? d.url}>{date(d.changedAt)} 更新</a>}
+        <a href={d.url} class="link">
+          GitHub 原文
+          <Icon name="arrow-up-right" size={17} />
+        </a>
+      </div>
+      <div class:list={['doc-layout', { 'has-aside': toc.length > 1 }]}>
+        {toc.length > 1 && (
+          <aside class="section-index">
+            <h2>本页目录</h2>
+            {toc.map((h) => (
+              <a href={'#' + encodeURIComponent(h.id)} class:list={{ indent: h.level > 2 }}>
+                {h.title || '章节'}
+              </a>
+            ))}
+          </aside>
+        )}
+        <Prose project={p} record={d} />
+      </div>
+      <a class="link section" href={site('docs/?project=' + p.slug)}>
+        搜索 {p.name} 文档 <Icon name="arrow-right" />
+      </a>
+    </article>
+  </Site>
+)}

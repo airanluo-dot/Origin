@@ -1,0 +1,83 @@
+---
+import Site from '../../layouts/Site.astro'
+import { SOURCE, site, OWNER } from '../../lib/paths'
+import Icon from '../../components/Icon.astro'
+---
+
+<Site title="关于" description="关于 Aren Vox 的项目、公开信息来源、更新时间与素材许可。">
+  <article class="copy about">
+    <div class="page-head">
+      <h1>关于 Origin</h1>
+    </div>
+    <p class="lead">
+      我是 Aren Vox。这里收录了我为整理文件、管理游戏存档和复习资料做的工具，也记录还在开发的想法。
+    </p>
+    <div class="flex">
+      <a href={site('projects/')} class="btn">
+        全部项目
+      </a>
+      <a class="more" href={'https://github.com/' + OWNER}>
+        GitHub 主页
+        <Icon name="arrow-up-right" />
+      </a>
+    </div>
+    <section class="section flow">
+      <h2>版本从哪里来</h2>
+      <p>
+        Origin 定时读取我的公开 GitHub 仓库。发行记录以项目维护者发布的 Release
+        为准。测试版、单独的标签、分支提交和临时构建分别列出。页面时间按北京时间显示。
+      </p>
+      <p>
+        安装包直接链接到 GitHub
+        发行附件。安装前请核对平台、架构、签名说明和校验文件。项目文档和原站核验的功能介绍可能对应不同版本，页面会附上依据。
+      </p>
+      <div class="flex">
+        <a class="link" href={site('status/')}>
+          系统状态
+        </a>
+        <a class="link" href={site('api/')}>
+          开放数据与订阅
+        </a>
+        <a class="link" href={SOURCE}>
+          Origin 源码
+        </a>
+      </div>
+    </section>
+    <section class="section flow">
+      <h2>公开源码与许可</h2>
+      <p>
+        源码公开可读。复制或分发前，请查看对应项目的许可和品牌规定。标志、截图及照片的权利归各自权利人所有。
+      </p>
+      <div class="flex">
+        <a class="link" href={site('brand/NOTICE.txt')}>
+          原始素材与授权
+        </a>
+        <a class="link" href={site('brand/icons.txt')}>
+          图标与字体许可
+        </a>
+      </div>
+    </section>
+    <section class="section flow">
+      <h2>浏览与隐私</h2>
+      <p>
+        搜索在浏览器内执行。打开文档搜索或图谱时才加载对应索引。外观偏好只保存在本机。状态页直接查阅 GitHub
+        公开运行记录。查看项目文档时可能加载原作者引用的公开图片。
+      </p>
+      <p>可用键盘切换项目、查看截图，按 ⌘ K 或 Ctrl K 搜索。网站遵循系统的深色模式与减少动态效果设置。</p>
+    </section>
+  </article>
+</Site>
+<style>
+  .about {
+    max-width: 880px;
+  }
+  .about .flex {
+    gap: 20px 28px;
+    margin-top: 28px;
+  }
+  .about section p {
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.9;
+  }
+</style>

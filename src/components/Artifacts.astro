@@ -1,0 +1,94 @@
+---
+import type { Project } from '../lib/model'
+import { date, byteSize } from '../lib/presentation'
+import { activeArtifacts } from '../lib/releases'
+import Icon from './Icon.astro'
+interface Props {
+  p: Project
+  limit?: number
+}
+const { p, limit = 5 } = Astro.props
+const artifacts = activeArtifacts(p.artifacts)
+---
+
+<section class="artifact-list" data-artifact-group>
+  <p class="sub">CI 测试产物需要登录 GitHub。下列时间为 GitHub 标注的到期时间，维护者也可能提前移除文件。</p>
+  <p data-no-artifacts hidden={artifacts.length > 0} class="muted">
+    暂无可用测试产物。
+  </p>
+  {artifacts.slice(0, limit).map((a) => (
+    <div class="artifact" data-expires={a.expiresAt}>
+      <div>
+        <a href={a.url} class="link">
+          {a.name}
+          <Icon name="arrow-up-right" size={15} />
+        </a>
+        <p class="sub">
+          {byteSize(a.size)} · <time datetime={a.createdAt}>{date(a.createdAt, true)}</time> 生成 ·{' '}
+          <time datetime={a.expiresAt}>{date(a.expiresAt, true)}</time> 到期
+        </p>
+      </div>
+      <a class="sub run" href={a.runUrl}>
+        查看工作流
+      </a>
+    </div>
+  ))}
+  {artifacts.length > limit && (
+    <a class="link" href={p.repository + '/actions'}>
+      在 GitHub 查看更多运行记录 <Icon name="arrow-up-right" size={16} />
+    </a>
+  )}
+</section>
+<script>
+  for (const group of document.querySelectorAll<HTMLElement>('[data-artifact-group]')) {
+    function refresh() {
+      let count = 0,
+        next = Infinity
+      for (const row of group.querySelectorAll<HTMLElement>('[data-expires]')) {
+        const remaining = Date.parse(row.dataset.expires!) - Date.now()
+        if (!(remaining > 0)) row.remove()
+        else {
+          count++
+          next = Math.min(next, remaining)
+        }
+      }
+      group.querySelector<HTMLElement>('[data-no-artifacts]')!.hidden = count > 0
+      if (count) setTimeout(refresh, Math.max(1000, Math.min(next + 100, 2147483000)))
+    }
+    refresh()
+  }
+</script>
+<style>
+  .artifact-list {
+    font-size: 16px;
+  }
+  .artifact-list > p {
+    margin-bottom: 15px;
+  }
+  .artifact-list > a {
+    margin-top: 15px;
+  }
+  .artifact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .run {
+    flex: none;
+  }
+  .run:hover {
+    text-decoration: underline;
+  }
+  @media (max-width: 570px) {
+    .artifact {
+      display: block;
+    }
+    .run {
+      display: block;
+      margin-top: 10px;
+    }
+  }
+</style>

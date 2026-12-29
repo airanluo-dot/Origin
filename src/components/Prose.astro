@@ -1,0 +1,13 @@
+---
+import type { Project, Document, Release } from '../lib/model'
+import { renderMarkdown } from '../lib/markdown'
+import '../styles/prose.css'
+interface Props {
+  project: Project
+  record: Document | Release
+}
+const { project, record } = Astro.props
+const html = renderMarkdown(project, record)
+---
+
+{html.trim() ? <div class="prose" set:html={html} /> : <p class="muted">暂无内容</p>}

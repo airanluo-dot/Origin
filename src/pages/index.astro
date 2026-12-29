@@ -1,0 +1,184 @@
+---
+import Site from '../layouts/Site.astro'
+import Spotlight from '../components/Spotlight.astro'
+import Catalog from '../components/Catalog.astro'
+import Icon from '../components/Icon.astro'
+import Logo from '../components/Logo.astro'
+import { projects, mainProjects } from '../lib/data'
+import { history, mediaKey, channelNames, date, plainText, activity, status } from '../lib/presentation'
+import { projectUrl, site, releaseUrl } from '../lib/paths'
+import { latest } from '../lib/releases'
+// The visual order of the recovered gallery is a hint only, never a discovery list.
+const sequence = ['dropspace', 'hoyopro', 'bonfire', 'reviewplan', 'novaclip', 'lifeos']
+function rank(p: (typeof projects)[number]) {
+  const i = sequence.indexOf(mediaKey(p) || '')
+  return i < 0 ? sequence.length : i
+}
+const ordered = [...mainProjects].sort((a, b) => rank(a) - rank(b) || b.createdAt.localeCompare(a.createdAt))
+const withArtwork = ordered.filter((p) => p.metadata.cover)
+const featured = (withArtwork.length ? withArtwork : ordered).slice(0, 6)
+const gallery = [
+  ...ordered.filter((p) => p !== featured[0]),
+  ...projects.filter((p) => !mainProjects.includes(p)),
+]
+if (gallery.length < 3 && featured[0]) gallery.push(featured[0])
+const recent = history(projects).filter(
+  ({ p, r }) => (r.channel === 'stable' || r.channel === 'preview') && latest(p, r.channel)?.id === r.id,
+)
+---
+
+<Site>
+  <h1 class="sr-only">Origin · Aren Vox 的全部项目</h1>
+  <Spotlight items={featured} />
+  <section class="overview wide" id="catalog">
+    <div class="section-heading">
+      <h2 id="software-heading">全部项目</h2>
+      <a class="more" href={site('projects/')}>
+        查看全部
+        <Icon name="chevron-right" />
+      </a>
+    </div>
+    {gallery.length ? <Catalog items={gallery.slice(0, 3)} home /> : <p class="empty">暂无公开项目。</p>}
+  </section>
+  <section class="wide section overview updates" id="highlights">
+    <div class="section-heading">
+      <h2 id="updates-heading">最新发布</h2>
+      <a class="more" href={site('releases/')}>
+        版本中心
+        <Icon name="chevron-right" />
+      </a>
+    </div>
+    {recent.length === 0 && (
+      <p class="empty">
+        暂无公开发行。
+        <a class="link" href={site('updates/')}>
+          查看开发动态
+        </a>
+      </p>
+    )}
+    {recent.map(({ p, r }, i) => (
+      <a
+        href={releaseUrl(p, r)}
+        class="release-row"
+        id={recent.findIndex((v) => v.p === p) === i ? 'update-' + p.slug : undefined}
+      >
+        <Logo p={p} size={58} />
+        <div class="release-summary">
+          <div class="flex">
+            <h3>{p.name}</h3>
+            <span>{r.tag}</span>
+            <span class:list={['badge', r.channel]}>{channelNames[r.channel]}</span>
+          </div>
+          <p class="muted">{plainText(r.body, 95) || r.title}</p>
+        </div>
+        <time datetime={r.publishedAt}>{date(r.publishedAt)}</time>
+        <Icon name="chevron-right" size={21} />
+      </a>
+    ))}
+    {ordered.filter((p) => !latest(p, 'stable') && !latest(p, 'preview')).length > 0 && (
+      <div class="ongoing">
+        <div class="section-heading">
+          <h2>开发动态</h2>
+          <a class="more" href={site('updates/')}>
+            全部动态
+            <Icon name="chevron-right" />
+          </a>
+        </div>
+        {ordered
+          .filter((p) => !latest(p, 'stable') && !latest(p, 'preview'))
+          .map((p) => {
+            const a = activity(p)
+            return (
+              <a class="release-row" id={'update-' + p.slug} href={projectUrl(p) + '#changes'}>
+                <Logo p={p} size={52} />
+                <div class="release-summary">
+                  <h3>{p.name}</h3>
+                  <p class="muted">{a?.title || status(p)}</p>
+                </div>
+                {a && <time datetime={a.date}>{date(a.date)}</time>}
+                <Icon name="chevron-right" size={21} />
+              </a>
+            )
+          })}
+      </div>
+    )}
+  </section>
+</Site>
+<style>
+  .overview {
+    margin-top: clamp(42px, 3.7vw, 62px);
+    padding-inline: 0.35vw;
+  }
+  .overview .section-heading {
+    padding-inline: 0.8vw;
+  }
+  .overview h2 {
+    font-size: clamp(32px, 3vw, 48px);
+    font-weight: 725;
+    letter-spacing: -0.048em;
+  }
+  .updates {
+    margin-top: clamp(65px, 6.5vw, 105px);
+  }
+  .release-row {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2vw, 30px);
+    padding: 26px 1vw;
+    border-top: 1px solid var(--line);
+  }
+  .release-row:hover h3 {
+    color: var(--blue);
+  }
+  .release-summary {
+    flex: 1;
+    min-width: 0;
+  }
+  .release-summary p {
+    margin-top: 5px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  .release-row time {
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .ongoing {
+    margin-top: 65px;
+  }
+  @media (max-width: 740px) {
+    .overview {
+      margin-top: 28px;
+      padding-inline: 0;
+    }
+    .overview .section-heading {
+      padding-inline: 4px;
+      margin-bottom: 18px;
+    }
+    .overview h2 {
+      font-size: 27px;
+    }
+    .updates {
+      margin-top: 52px;
+    }
+    .release-row {
+      padding-block: 20px;
+      gap: 12px;
+    }
+    .release-row time {
+      display: none;
+    }
+    .release-row :global(.app-logo) {
+      width: 42px;
+    }
+    .release-summary p {
+      font-size: 14px;
+    }
+    .release-summary .flex {
+      gap: 6px 10px;
+      font-size: 14px;
+    }
+  }
+</style>

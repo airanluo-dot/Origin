@@ -1,0 +1,94 @@
+---
+import type { Project } from '../lib/model'
+import { localMedia, mediaKey } from '../lib/presentation'
+import { site } from '../lib/paths'
+interface Props {
+  p: Project
+  size?: number
+  important?: boolean
+  class?: string
+}
+const { p, size = 48, important = false, class: className } = Astro.props
+const src = p.metadata.logo && localMedia(p.metadata.logo)
+const key = mediaKey(p)
+const branded = src === site('brand/' + key + '.png') && (key === 'dropspace' || key === 'novaclip')
+const width = size <= 64 ? 96 : 160
+const variants = branded
+  ? ['96', '160', '256', ...(key === 'dropspace' ? ['512'] : [])]
+      .map((w) => {
+        const full = key === 'novaclip' ? w === '256' : w === '512'
+        return site('brand/' + key + (full ? '' : '-' + w) + '.webp') + ' ' + w + 'w'
+      })
+      .join(', ')
+  : undefined
+const responsive =
+  size > 200
+    ? '(max-width: 520px) 124px, (max-width: 740px) 32vw, (min-width: 1600px) 274px, 17.7vw'
+    : size <= 64
+      ? '(max-width:740px) 43px,' + size + 'px'
+      : size + 'px'
+const image =
+  key === 'origin' && src === site('brand/origin-180.png') && size <= 64
+    ? site('brand/origin-64.png')
+    : branded && size <= 90
+      ? site('brand/' + key + '-' + width + '.webp')
+      : branded
+        ? site('brand/' + key + '.webp')
+        : src
+---
+
+<span
+  aria-hidden="true"
+  class:list={['app-logo', className, { 'is-origin': key === 'origin', 'is-hoyo': key === 'hoyopro' }]}
+  style={'--logo-size:' + size + 'px'}
+>
+  {image && (
+    <img
+      src={image}
+      alt=""
+      srcset={variants}
+      sizes={variants ? responsive : undefined}
+      width={size}
+      height={size}
+      loading={important ? 'eager' : 'lazy'}
+      decoding="async"
+      referrerpolicy="no-referrer"
+    />
+  )}
+  <span data-fallback hidden={!!image}>
+    {p.name.slice(0, 1).toUpperCase()}
+  </span>
+</span>
+<style>
+  .app-logo {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: var(--logo-size);
+    aspect-ratio: 1;
+    max-width: 100%;
+    vertical-align: middle;
+  }
+  .app-logo img,
+  .app-logo span {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    grid-area: 1/1;
+  }
+  .app-logo.is-origin img {
+    border-radius: 23%;
+  }
+  .app-logo span {
+    display: grid;
+    place-items: center;
+    border-radius: 23%;
+    background: var(--hover);
+    color: var(--ink);
+    font-size: calc(var(--logo-size) * 0.53);
+    font-weight: bold;
+  }
+  :global([data-theme='dark']) .app-logo.is-hoyo img {
+    filter: invert(1);
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+import Site from '../../layouts/Site.astro'
+import Catalog from '../../components/Catalog.astro'
+import Filters from '../../components/Filters.astro'
+import Icon from '../../components/Icon.astro'
+import { projects, allPlatforms } from '../../lib/data'
+import { kinds, status, unique } from '../../lib/presentation'
+import { site } from '../../lib/paths'
+const items = [...projects].sort(
+  (a, b) =>
+    Number(a.archived) - Number(b.archived) ||
+    Number(a.fork) - Number(b.fork) ||
+    Number(a.template) - Number(b.template) ||
+    a.name.localeCompare(b.name),
+)
+const fields = [
+  { name: 'platform', title: '全部平台', options: allPlatforms },
+  { name: 'language', title: '全部语言', options: unique(projects.flatMap((p) => p.languages)).sort() },
+  { name: 'kind', title: '全部类型', options: unique(projects.flatMap(kinds)) },
+  { name: 'state', title: '全部状态', options: unique(projects.map(status)) },
+]
+---
+
+<Site title="全部项目" description="按平台、语言、类型和状态查找 Aren Vox 的公开项目。">
+  <section class="wide" id="catalog">
+    <div class="page-head">
+      <h1>全部项目</h1>
+      <a class="more" href={site('graph/')}>
+        项目图谱
+        <Icon name="chevron-right" />
+      </a>
+    </div>
+    <Filters search="搜索项目" fields={fields} noun="个项目" />
+    <Catalog items={items} />
+  </section>
+</Site>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>LifeOS</title>
+  <defs>
+    <linearGradient id="sky" x1=".22" y1="0" x2=".72" y2="1">
+      <stop stop-color="#5BE0EB"/><stop offset=".41" stop-color="#1384CA"/>
+      <stop offset=".78" stop-color="#2042AB"/><stop offset="1" stop-color="#1E2986"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".08" cy=".08" r=".84">
+      <stop stop-color="#E7FFF8" stop-opacity=".65"/><stop offset=".6" stop-color="#B2FFEF" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#B2FFEF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x2=".1" y2="1">
+      <stop stop-color="white" stop-opacity=".94"/><stop offset=".36" stop-color="#E1FFFD" stop-opacity=".26"/>
+      <stop offset=".83" stop-color="#91D8FF" stop-opacity=".3"/><stop offset="1" stop-color="#AFD0FF" stop-opacity=".75"/>
+    </linearGradient>
+    <linearGradient id="under" x2=".94" y2=".42">
+      <stop stop-color="#49A8F6"/><stop offset=".47" stop-color="#426BE3"/>
+      <stop offset="1" stop-color="#739EF8"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1=".21" y1=".8" x2=".84" y2=".18">
+      <stop stop-color="#088ACC"/><stop offset=".48" stop-color="#09CABE"/><stop offset="1" stop-color="#91FFD2"/>
+    </linearGradient>
+    <linearGradient id="page" x1=".01" y1="0" x2=".98" y2=".93">
+      <stop stop-color="#FFFFFF"/><stop offset=".36" stop-color="#DBFFFF"/>
+      <stop offset=".68" stop-color="#B0F1FF"/><stop offset="1" stop-color="#F8FFFE"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".08" y1=".2" x2=".81" y2=".96">
+      <stop stop-color="#FFFFFF"/><stop offset=".37" stop-color="#F0FFFE"/><stop offset="1" stop-color="#A1E7F9"/>
+    </linearGradient>
+    <filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.7" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="19"/>
+    </filter>
+    <filter id="soft" x="-.3" y="-.3" width="1.6" height="1.7" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <path id="frame" d="M512 100H410C285 100 233 111 178 164C121 218 100 275 100 410V614C100 744 110 793 165 850C218 904 275 924 410 924H614C744 924 797 912 851 858C907 804 924 748 924 614V410C924 280 911 225 857 171C801 114 746 100 614 100Z"/>
+    <path id="back" d="M263 403Q263 369 298 375C397 387 471 434 512 505C553 434 656 391 745 398Q773 398 773 428V692Q773 717 747 718C650 720 590 735 532 768Q512 779 492 768C430 735 371 720 283 718Q253 717 253 687Z"/>
+    <path id="right" d="M494 708C464 483 525 336 707 288Q735 280 735 311V586Q735 612 710 619C640 637 576 664 510 730Z"/>
+    <path id="left" d="M289 314Q289 286 316 295C452 337 521 404 524 548L517 725C465 671 403 632 311 606Q289 599 289 575Z"/>
+    <path id="curl" d="M516 724C513 525 568 448 676 391C652 545 613 640 516 724Z"/>
+  </defs>
+  <use xlink:href="#frame" transform="translate(0 17)" fill="#111538" opacity=".37" filter="url(#shadow)"/>
+  <use xlink:href="#frame" fill="url(#sky)"/>
+  <use xlink:href="#frame" fill="url(#light)" stroke="url(#rim)" stroke-width="6"/>
+  <use xlink:href="#back" transform="translate(0 25)" fill="#0F1E73" opacity=".6" filter="url(#shadow)"/>
+  <use xlink:href="#back" fill="url(#under)" stroke="url(#rim)" stroke-width="5"/>
+  <use xlink:href="#right" transform="translate(5 16)" fill="#004F99" opacity=".55" filter="url(#soft)"/>
+  <use xlink:href="#right" fill="url(#leaf)" stroke="url(#rim)" stroke-width="6"/>
+  <use xlink:href="#left" transform="translate(10 15)" fill="#164593" opacity=".42" filter="url(#soft)"/>
+  <use xlink:href="#left" fill="url(#page)" stroke="url(#rim)" stroke-width="5"/>
+  <path d="M329 386C457 444 507 548 521 704C517 533 484 414 329 386Z" fill="white" opacity=".78"/>
+  <use xlink:href="#curl" transform="translate(7 6)" fill="#006C9B" opacity=".38" filter="url(#soft)"/>
+  <use xlink:href="#curl" fill="url(#fold)" stroke="white" stroke-opacity=".45" stroke-width="4"/>
+</svg>

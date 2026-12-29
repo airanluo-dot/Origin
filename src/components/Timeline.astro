@@ -1,0 +1,164 @@
+---
+import { date, eventLabels, type EventItem } from '../lib/presentation'
+import { projectUrl } from '../lib/paths'
+import Icon from './Icon.astro'
+import Logo from './Logo.astro'
+interface Props {
+  items: EventItem[]
+  showLogo?: boolean
+  short?: boolean
+}
+const { items, showLogo = true, short = false } = Astro.props
+---
+
+<div class:list={['timeline', { short }]}>
+  {items.map(({ p, kind, title, date: stamp, url, source, note, release }) => (
+    <article
+      class="event"
+      data-row
+      data-project={p.slug}
+      data-channel={kind}
+      data-platform={JSON.stringify(release?.platforms ?? p.platforms)}
+      id={release ? 'release-' + release.id : undefined}
+    >
+      <time datetime={stamp}>{date(stamp, true)}</time>
+      {showLogo && (
+        <a href={projectUrl(p)} aria-label={'查看 ' + p.name}>
+          <Logo p={p} size={48} />
+        </a>
+      )}
+      <div class="detail">
+        <div class="flex">
+          <span class:list={['badge', kind]}>{eventLabels[kind]}</span>
+          {showLogo && <a href={projectUrl(p)}>{p.name}</a>}
+          {!!release?.platforms.length && <small class="muted">{release.platforms.join(' · ')}</small>}
+        </div>
+        <h3>
+          <a href={url}>
+            {title}
+            {url === source && <Icon name="arrow-up-right" size={16} />}
+          </a>
+        </h3>
+        {!!note && !short && <p class="muted">{note}</p>}
+        {source !== url && (
+          <div class="flex sources">
+            <a class="link" href={source}>
+              GitHub 原文 <Icon name="arrow-up-right" size={15} />
+            </a>
+            {!!release?.assets.length && (
+              <a class="link" href={url + '#downloads'}>
+                {release.assets.length} 个文件 <Icon name="chevron-right" size={16} />
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+      {source !== url && (
+        <a href={url} class="go" aria-label={'打开 ' + p.name + ' ' + title}>
+          <Icon name="chevron-right" size={22} />
+        </a>
+      )}
+    </article>
+  ))}
+</div>
+<style>
+  .event {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 30px 0;
+  }
+  .event + .event {
+    border-top: 1px solid var(--line);
+  }
+  .event:first-child {
+    padding-top: 5px;
+  }
+  .event time {
+    font-size: 14px;
+    color: var(--muted);
+    padding-top: 3px;
+    width: 145px;
+  }
+  .detail {
+    flex: 1;
+    min-width: 0;
+  }
+  .detail h3 {
+    font-size: clamp(19px, 1.5vw, 23px);
+    margin-top: 8px;
+    letter-spacing: -0.024em;
+  }
+  .detail p {
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 1.7;
+    word-break: break-word;
+  }
+  .detail a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .sources {
+    margin-top: 13px;
+    font-size: 14px;
+    gap: 24px;
+  }
+  .go {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    border-radius: 100%;
+    place-items: center;
+    align-self: center;
+  }
+  .go:hover {
+    background: var(--subtle);
+  }
+  .short .event {
+    padding: 18px 0;
+  }
+  .short .detail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+  }
+  .short h3 {
+    margin-top: 0;
+    font-size: 18px;
+  }
+  .short .sources {
+    margin-top: 0;
+    margin-left: auto;
+  }
+  @media (max-width: 760px) {
+    .event {
+      gap: 10px 14px;
+      flex-wrap: wrap;
+      padding-block: 24px;
+    }
+    .event time {
+      width: 100%;
+      font-size: 13px;
+    }
+    .detail .flex {
+      gap: 8px;
+    }
+    .event .go {
+      display: none;
+    }
+    .event :global(.app-logo) {
+      width: 36px;
+    }
+    .detail p {
+      font-size: 14px;
+    }
+    .detail .sources {
+      gap: 14px;
+    }
+    .short .sources {
+      margin-left: 0;
+    }
+  }
+</style>

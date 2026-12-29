@@ -1,0 +1,138 @@
+---
+import Site from '../../layouts/Site.astro'
+import Icon from '../../components/Icon.astro'
+import Logo from '../../components/Logo.astro'
+import Filters from '../../components/Filters.astro'
+import Downloads from '../../components/Downloads.astro'
+import { projects } from '../../lib/data'
+import { currentDownloads, isPackage, latest } from '../../lib/releases'
+import { mediaKey, unique, usableWebsite } from '../../lib/presentation'
+import { site, projectUrl } from '../../lib/paths'
+const rows = projects
+  .flatMap((p) => currentDownloads(p).map((g) => ({ p, g })))
+  .sort(
+    (a, b) =>
+      Number(a.g.release.channel !== 'stable') - Number(b.g.release.channel !== 'stable') ||
+      Number(mediaKey(b.p) === 'dropspace') - Number(mediaKey(a.p) === 'dropspace') ||
+      b.g.release.publishedAt.localeCompare(a.g.release.publishedAt),
+  )
+const other = projects.filter((p) => !rows.some((item) => item.p === p))
+const fields = [
+  { name: 'project', title: '全部项目', options: projects.map((p) => ({ value: p.slug, label: p.name })) },
+  {
+    name: 'platform',
+    title: '全部平台',
+    options: unique([
+      ...rows.map((item) => item.g.platform).filter((x): x is string => !!x),
+      ...other.flatMap((p) => p.platforms),
+    ]),
+  },
+  {
+    name: 'arch',
+    title: '全部架构',
+    options: unique(
+      rows.flatMap(({ g }) => g.assets.filter(isPackage).flatMap((a) => (a.arch ? [a.arch] : []))),
+    ).map((value) => ({
+      value,
+      label: value === 'x86_64' ? 'x64 · x86_64' : value === 'arm64' ? 'arm64 · Apple Silicon / ARM' : value,
+    })),
+  },
+  {
+    name: 'channel',
+    title: '全部通道',
+    options: [
+      { value: 'stable', label: '正式版' },
+      { value: 'preview', label: '预发行版' },
+    ],
+  },
+]
+---
+
+<Site
+  title="下载中心"
+  description="直接获取 GitHub 正式发行与预发行的软件包、校验文件、安装说明及真实官网入口。"
+>
+  <div class="page">
+    <div class="page-head">
+      <h1>下载中心</h1>
+      <a href={site('releases/')} class="more">
+        版本历史
+        <Icon name="chevron-right" />
+      </a>
+    </div>
+    <Filters fields={fields} noun="个选项" />
+    <section id="packages" aria-label="各平台最新下载">
+      {rows.map(({ p, g }) => (
+        <Downloads p={p} g={g} />
+      ))}
+    </section>
+    {!!other.length && (
+      <section class="section" data-results-group>
+        <div class="section-heading">
+          <h2>其他使用方式</h2>
+        </div>
+        {other.map((p) => (
+          <div class="other" data-row data-project={p.slug} data-platform={JSON.stringify(p.platforms)}>
+            <Logo p={p} size={48} />
+            <div>
+              <h3>{p.name}</h3>
+              <p class="muted">
+                {latest(p, 'stable')
+                  ? '暂无可用安装包'
+                  : p.archived
+                    ? '已归档，暂无可用安装包'
+                    : usableWebsite(p)
+                      ? '暂无正式安装包，可访问项目官网。'
+                      : '暂无正式安装包，查看开发动态。'}
+              </p>
+            </div>
+            <a class="btn secondary" href={usableWebsite(p) ?? projectUrl(p) + '#changes'}>
+              {usableWebsite(p) ? '访问官网' : '开发动态'}
+              <Icon name="arrow-up-right" size={17} />
+            </a>
+          </div>
+        ))}
+      </section>
+    )}
+    <p class="footnote sub">
+      安装包来自公开 GitHub Release。校验摘要与链接可达性无法证明应用的安全性。查阅{' '}
+      <a class="link" href={site('builds/')}>
+        临时 CI 测试产物
+      </a>
+      。
+    </p>
+  </div>
+</Site>
+<style>
+  .other {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+    padding: 24px 0;
+    border-top: 1px solid var(--line);
+  }
+  .other div {
+    flex: 1;
+  }
+  .footnote {
+    margin-top: 40px;
+  }
+  .other p {
+    margin-top: 4px;
+  }
+  @media (max-width: 640px) {
+    .other {
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .other .btn {
+      margin-left: 62px;
+    }
+    .other div {
+      min-width: 65%;
+    }
+    .other p {
+      font-size: 14px;
+    }
+  }
+</style>

@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "maxLength": 4096
+    },
+    "schema": {
+      "type": "number",
+      "const": 1
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "introduction": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "platforms": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema1"
+      }
+    },
+    "categories": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema1"
+      }
+    },
+    "related": {
+      "maxItems": 64,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema1"
+      }
+    },
+    "features": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema2"
+      }
+    },
+    "faq": {
+      "maxItems": 64,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema3"
+      }
+    },
+    "requirements": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema0"
+      }
+    },
+    "scenarios": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema0"
+      }
+    },
+    "installation": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema0"
+      }
+    },
+    "documentation": {
+      "maxItems": 64,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema4"
+      }
+    },
+    "logo": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "cover": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "screenshots": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema4"
+      }
+    }
+  },
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "__schema1": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "__schema2": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "description": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "source": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": ["title", "description"]
+    },
+    "__schema3": {
+      "type": "object",
+      "properties": {
+        "question": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "answer": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": ["question", "answer"]
+    },
+    "__schema4": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "url": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": ["title", "url"]
+    }
+  },
+  "title": "Origin 项目元数据",
+  "description": "全部字段可选。采集时另行核验公开网址、相对路径及文件体积，忽略自定义发布状态。"
+}

@@ -1,0 +1,239 @@
+:root:not(.js) .js-only,
+.small-menu,
+.cross,
+.light-icon,
+[data-theme='dark'] .dark-icon {
+  display: none !important;
+}
+[data-theme='dark'] .light-icon {
+  display: inline-block !important;
+}
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg);
+}
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  gap: 12px;
+}
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 29px;
+  line-height: 1;
+  font-weight: 740;
+  letter-spacing: -1.25px;
+}
+.wordmark img {
+  border-radius: 25%;
+  transform: scale(1.12);
+}
+#global-nav,
+.toolbar,
+.tool,
+.site-footer nav,
+.site-footer {
+  display: flex;
+  align-items: center;
+}
+#global-nav {
+  gap: clamp(6px, 1.4vw, 24px);
+  justify-content: center;
+}
+#global-nav a {
+  padding: 8px clamp(8px, 1.15vw, 17px);
+  border-radius: 11px;
+  font-weight: 520;
+  white-space: nowrap;
+  font-size: clamp(15px, 1.14vw, 18px);
+  transition: background 0.15s;
+}
+#global-nav [aria-current],
+#global-nav a:hover,
+.tool:hover {
+  background: var(--subtle);
+}
+.toolbar {
+  gap: clamp(3px, 0.9vw, 15px);
+  margin-right: -10px;
+}
+.tool {
+  height: 44px;
+  width: 44px;
+  flex-shrink: 0;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.18s;
+}
+.site-footer {
+  margin-top: clamp(64px, 7vw, 110px);
+  border-top: 1px solid var(--line);
+  padding: 29px 0 40px;
+  gap: 20px;
+  color: var(--muted);
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.site-footer .wordmark {
+  font-size: 20px;
+  letter-spacing: -0.8px;
+  color: var(--ink);
+  gap: 7px;
+}
+.site-footer nav {
+  margin-right: auto;
+  gap: clamp(18px, 2.1vw, 34px);
+  margin-left: 20px;
+}
+.site-footer nav a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+.pref select {
+  background: var(--bg);
+  padding: 6px 3px;
+  min-height: 40px;
+  border: 0;
+  font-size: 14px;
+}
+#finder {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 24px 30px 30px;
+  width: min(90%, 620px);
+  box-shadow: 0 22px 80px #0002;
+  margin: 14vh auto auto;
+}
+#finder h2 {
+  font-size: 24px;
+}
+#finder .link {
+  font-size: 15px;
+}
+#finder::backdrop {
+  background: #070a1690;
+  backdrop-filter: blur(8px);
+}
+#finder form {
+  background: var(--subtle);
+  padding: 6px 6px 6px 18px;
+  display: flex;
+  border-radius: 16px;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0;
+}
+#finder input {
+  border: 0;
+  font-size: 19px;
+  min-width: 0;
+  flex: 1;
+  height: 42px;
+  background: transparent;
+}
+#finder .btn {
+  padding: 8px;
+  min-width: 44px;
+  border-radius: 12px;
+}
+@media (max-width: 1000px) {
+  .wordmark {
+    font-size: 25px;
+  }
+  #global-nav {
+    gap: 3px;
+  }
+  .toolbar {
+    gap: 0;
+  }
+}
+@media (max-width: 800px) {
+  .bar {
+    min-height: 58px;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .wordmark {
+    font-size: 24px;
+    gap: 7px;
+    letter-spacing: -1px;
+  }
+  .wordmark img {
+    width: 28px;
+  }
+  .toolbar .gh {
+    display: none;
+  }
+  .small-menu {
+    display: inline-flex !important;
+  }
+  #menu[aria-expanded='true'] .hamburger {
+    display: none;
+  }
+  #menu[aria-expanded='true'] .cross {
+    display: block !important;
+  }
+  .js #global-nav {
+    display: none;
+  }
+  .js #global-nav.open {
+    display: grid;
+    position: absolute;
+    background: var(--bg);
+    left: 0;
+    right: 0;
+    top: 100%;
+    max-height: calc(100dvh - 62px);
+    overflow: auto;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 15px 26px #0001;
+    padding: 8px 20px 25px;
+  }
+  #global-nav {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    order: 3;
+    padding-bottom: 14px;
+  }
+  #global-nav a {
+    font-size: 18px;
+    padding: 11px 16px;
+    align-items: center;
+  }
+  .site-footer {
+    gap: 12px 18px;
+    padding: 20px 0 30px;
+  }
+  .site-footer .wordmark {
+    display: none;
+  }
+  .site-footer nav {
+    width: 100%;
+    margin: 0;
+    flex-wrap: wrap;
+    gap: 10px 21px;
+  }
+  .site-footer nav a {
+    padding: 7px 0;
+  }
+  .site-footer small {
+    margin-left: auto;
+  }
+  #finder {
+    padding: 16px 18px 22px;
+  }
+}
+@media (prefers-contrast: more) {
+  .top {
+    border-bottom: 1px solid var(--ink);
+  }
+}

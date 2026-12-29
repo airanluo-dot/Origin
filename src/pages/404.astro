@@ -1,0 +1,19 @@
+---
+import Site from '../layouts/Site.astro'
+import { site } from '../lib/paths'
+---
+
+<Site title="未找到页面" canonical="404.html" noindex>
+  <div class="copy section flow">
+    <h1>找不到这个页面。</h1>
+    <p class="lead">项目可能已改名、停止公开，或者这个版本已撤回。</p>
+    <div class="flex">
+      <a class="btn" href={site('projects/')}>
+        浏览项目
+      </a>
+      <a class="btn secondary" href={site('docs/')}>
+        搜索文档
+      </a>
+    </div>
+  </div>
+</Site>
